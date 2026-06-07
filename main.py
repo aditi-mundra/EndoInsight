@@ -20,6 +20,7 @@ from __future__ import annotations
 import os
 import sys
 from pathlib import Path
+import pandas as pd  # Moved to top level for clean global execution
 
 from src.utils.config_loader import load_config, get_path
 from src.utils.helpers import ensure_dir, save_dataframe, timer, set_global_seed
@@ -53,173 +54,178 @@ def filter_low_variance_features(expression_df, percentile=20):
     )
     return filtered_df
 
+import argparse  # Add this import at the top of your file if it isn't there
 
 def main():
-    """Execute Phase 1 pipeline."""
-    logger.info("=" * 70)
-    logger.info("EndoInsight Phase 1: Data Loading, Validation & Preprocessing")
-    logger.info("=" * 70)
+    """Execute EndoInsight Multi-Phase Orchestrator Engine."""
+    parser = argparse.ArgumentParser(description="EndoInsight Pipeline Orchestrator")
+    parser.add_argument(
+        "--phase", 
+        type=int, 
+        default=1, 
+        choices=[1, 2], 
+        help="Pipeline phase execution target: 1 = Preprocessing, 2 = ML & Analysis Stack"
+    )
+    args = parser.parse_args()
 
-    try:
-        # Resolve project root
-        project_root = Path(os.path.dirname(os.path.abspath(__file__)))
-        logger.info("Project root: %s", project_root)
+    # Resolve project root
+    project_root = Path(os.path.dirname(os.path.abspath(__file__)))
+    cfg = load_config()
+    set_global_seed(cfg.project.random_seed)
 
-        # Load config
-        cfg = load_config()
-        logger.info("Configuration loaded: %s v%s", cfg.project.name, cfg.project.version)
-
-        # Set global random seed for reproducibility
-        set_global_seed(cfg.project.random_seed)
-        logger.info("Random seed set to %d", cfg.project.random_seed)
-
-        # ── Step 1: Load data ─────────────────────────────────────────────────
-        logger.info("-" * 70)
-        logger.info("STEP 1: Loading GEO dataset")
-        logger.info("-" * 70)
-
+    # ── PHASE 1 EXECUTION ───────────────────────────────────────────────────
+    if args.phase == 1:
+        logger.info("=" * 70)
+        logger.info("EndoInsight Phase 1: Data Loading, Validation & Preprocessing")
+        logger.info("=" * 70)
+        
         try:
-            with timer("Total load time"):
-                expression_df, metadata_df, series_info = load_geo_dataset()
-            logger.info("✓ Dataset loaded successfully")
-        except FileNotFoundError as e:
-            logger.error("✗ Failed to load GEO data: %s", e)
-            logger.warning("Running demo mode instead...")
-            return demo_mode()
+            logger.info("Project root: %s", project_root)
+            logger.info("Configuration loaded: %s v%s", cfg.project.name, cfg.project.version)
+            logger.info("Random seed set to %d", cfg.project.random_seed)
 
-        # ── Step 2: Validate dataset ──────────────────────────────────────────
-        logger.info("-" * 70)
-        logger.info("STEP 2: Validating dataset integrity")
-        logger.info("-" * 70)
+            logger.info("-" * 70)
+            logger.info("STEP 1: Loading GEO dataset")
+            logger.info("-" * 70)
+            try:
+                with timer("Total load time"):
+                    expression_df, metadata_df, series_info = load_geo_dataset()
+                logger.info("✓ Dataset loaded successfully")
+            except FileNotFoundError as e:
+                logger.error("✗ Failed to load GEO data: %s", e)
+                logger.warning("Running demo mode instead...")
+                return demo_mode()
 
-        report = validate_dataset(expression_df, metadata_df, strict=False)
+            logger.info("-" * 70)
+            logger.info("STEP 2: Validating dataset integrity")
+            logger.info("-" * 70)
+            report = validate_dataset(expression_df, metadata_df, strict=False)
+            if report.passed:
+                logger.info("✓ Dataset validation passed")
+            else:
+                logger.warning("✗ Validation issues detected.")
 
-        if report.passed:
-            logger.info("✓ Dataset validation passed")
-        else:
-            logger.warning("✗ Validation issues detected:")
-            for error in report.errors:
-                logger.warning("  • %s", error)
+            logger.info("-" * 70)
+            logger.info("STEP 3: Probe-to-gene mapping")
+            logger.info("-" * 70)
+            mapper = ProbeMapper()
+            expression_df = mapper.aggregate_to_genes(expression_df, strategy=cfg.preprocessing.probe_aggregation)
+            logger.info("✓ Aggregated probes to genes")
 
-        if report.warnings:
-            logger.warning("Warnings:")
-            for warning in report.warnings:
-                logger.warning("  • %s", warning)
+            logger.info("-" * 70)
+            logger.info("STEP 4: Low-variance feature filtering")
+            logger.info("-" * 70)
+            low_var_percentile = cfg.preprocessing.low_variance_percentile
+            expression_df = filter_low_variance_features(expression_df, low_var_percentile)
+            logger.info("✓ Low-variance filtering complete")
 
-        # Print validation stats
-        logger.info("-" * 70)
-        logger.info("Dataset Statistics:")
-        for key, value in report.stats.items():
-            logger.info("  %s: %s", key, value)
+            logger.info("-" * 70)
+            logger.info("STEP 5: Running preprocessing pipeline")
+            logger.info("-" * 70)
+            with timer("Preprocessing"):
+                preprocessor = ExpressionPreprocessor()
+                splits = preprocessor.run_full_pipeline(expression_df, metadata_df)
+            logger.info("✓ Preprocessing complete")
 
-        # ── Step 3: Probe-to-gene mapping ──────────────────────────────────────
-        logger.info("-" * 70)
-        logger.info("STEP 3: Probe-to-gene mapping")
-        logger.info("-" * 70)
+            logger.info("-" * 70)
+            logger.info("STEP 6: Saving processed data")
+            logger.info("-" * 70)
+            processed_dir = Path(os.path.abspath(project_root)) / "outputs" / "processed"
+            ensure_dir(processed_dir)
 
-        mapper = ProbeMapper()
-        expression_df = mapper.aggregate_to_genes(
-            expression_df,
-            strategy=cfg.preprocessing.probe_aggregation,
-        )
-        logger.info("✓ Aggregated probes to genes")
+            save_dataframe(splits["X_train"], processed_dir / "X_train.parquet", fmt="parquet")
+            save_dataframe(splits["X_test"], processed_dir / "X_test.parquet", fmt="parquet")
+            
+            y_train_df = splits["y_train"].to_frame(name="label")
+            y_test_df = splits["y_test"].to_frame(name="label")
+            save_dataframe(y_train_df, processed_dir / "y_train.parquet", fmt="parquet")
+            save_dataframe(y_test_df, processed_dir / "y_test.parquet", fmt="parquet")
+            save_dataframe(metadata_df, processed_dir / "metadata.parquet", fmt="parquet")
 
-        # ── Step 4: Low-variance filtering ─────────────────────────────────────
-        logger.info("-" * 70)
-        logger.info("STEP 4: Low-variance feature filtering")
-        logger.info("-" * 70)
+            feature_names_df = pd.DataFrame({
+                "feature_index": range(len(splits["X_train"].columns)),
+                "feature_name": splits["X_train"].columns,
+            })
+            save_dataframe(feature_names_df, processed_dir / "feature_names.parquet", fmt="parquet")
+            logger.info("Processed data saved to %s", processed_dir)
+            logger.info("Phase 1 Pipeline Complete ✓")
+            return 0
+        except Exception as e:
+            logger.error("Fatal error in Phase 1:", exc_info=True)
+            return 1
 
-        low_var_percentile = cfg.preprocessing.low_variance_percentile
-        expression_df = filter_low_variance_features(expression_df, low_var_percentile)
-        logger.info("✓ Low-variance filtering complete")
-
-        # ── Step 5: Preprocess data (split, normalize) ──────────────────────────
-        logger.info("-" * 70)
-        logger.info("STEP 5: Running preprocessing pipeline")
-        logger.info("-" * 70)
-
-        with timer("Preprocessing"):
-            preprocessor = ExpressionPreprocessor()
-            # Expression matrix is (genes, samples) — pass directly
-            splits = preprocessor.run_full_pipeline(expression_df, metadata_df)
-
-        logger.info("✓ Preprocessing complete")
-        logger.info("  Train set: %d samples × %d features", *splits["X_train"].shape)
-        logger.info("  Test set:  %d samples × %d features", *splits["X_test"].shape)
-
-        # Check class distribution
-        n_train_endo = (splits["y_train"] == 1).sum()
-        n_train_non = (splits["y_train"] == 0).sum()
-        n_test_endo = (splits["y_test"] == 1).sum()
-        n_test_non = (splits["y_test"] == 0).sum()
-
-        logger.info("Train class distribution:")
-        logger.info("  Endometriosis:     %d (%.1f%%)", n_train_endo,
-                   100 * n_train_endo / len(splits["y_train"]))
-        logger.info("  Non-Endometriosis: %d (%.1f%%)", n_train_non,
-                   100 * n_train_non / len(splits["y_train"]))
-
-        logger.info("Test class distribution:")
-        logger.info("  Endometriosis:     %d (%.1f%%)", n_test_endo,
-                   100 * n_test_endo / len(splits["y_test"]))
-        logger.info("  Non-Endometriosis: %d (%.1f%%)", n_test_non,
-                   100 * n_test_non / len(splits["y_test"]))
-
-        # ── Step 6: Save outputs ───────────────────────────────────────────────
-        logger.info("-" * 70)
-        logger.info("STEP 6: Saving processed data")
-        logger.info("-" * 70)
-
-        processed_dir = Path(os.path.abspath(project_root)) / "outputs" / "processed"
-        ensure_dir(processed_dir)
-
-        # Save training and test sets (samples × features format)
-        save_dataframe(splits["X_train"], processed_dir / "X_train.parquet", fmt="parquet")
-        save_dataframe(splits["X_test"], processed_dir / "X_test.parquet", fmt="parquet")
-
-        # Convert Series to DataFrame before saving
-        y_train_df = splits["y_train"].to_frame(name="label")
-        y_test_df = splits["y_test"].to_frame(name="label")
-        save_dataframe(y_train_df, processed_dir / "y_train.parquet", fmt="parquet")
-        save_dataframe(y_test_df, processed_dir / "y_test.parquet", fmt="parquet")
-
-        # Save metadata for reference
-        save_dataframe(metadata_df, processed_dir / "metadata.parquet", fmt="parquet")
-
-        # Save feature names
-        feature_names_df = pd.DataFrame({
-            "feature_index": range(len(splits["X_train"].columns)),
-            "feature_name": splits["X_train"].columns,
-        })
-        save_dataframe(feature_names_df, processed_dir / "feature_names.parquet", fmt="parquet")
-
-        logger.info("Processed data saved to %s", processed_dir)
-
-        # ── Final summary ─────────────────────────────────────────────────────
+    # ── PHASE 2 EXECUTION ───────────────────────────────────────────────────
+    elif args.phase == 2:
         logger.info("=" * 70)
-        logger.info("Phase 1 Pipeline Complete ✓")
+        logger.info("EndoInsight Phase 2: ML Stack, Embeddings & Biomarker Selection")
         logger.info("=" * 70)
-        logger.info("Outputs:")
-        logger.info("  • %s/X_train.parquet", processed_dir)
-        logger.info("  • %s/X_test.parquet", processed_dir)
-        logger.info("  • %s/y_train.parquet", processed_dir)
-        logger.info("  • %s/y_test.parquet", processed_dir)
-        logger.info("  • %s/metadata.parquet", processed_dir)
-        logger.info("  • %s/feature_names.parquet", processed_dir)
-        logger.info("=" * 70)
-        logger.info("Next Steps:")
-        logger.info("  • Phase 2: Biomarker Discovery & Feature Selection")
-        logger.info("  • Phase 3: Explainability (SHAP, attention maps)")
-        logger.info("  • Phase 4: Pathway Enrichment & Interpretation")
-        logger.info("  • Phase 5: Interactive Dashboard & Reporting")
-        logger.info("=" * 70)
+        
+        try:
+            # 1. Imports inside execution block to prevent circular import traps
+            from src.dimensionality_reduction.dimensionality_reduction import DimensionalityReducer
+            from src.biomarker_discovery.biomarker_ranker import BiomarkerRanker
+            from src.biomarker_discovery.consensus_scorer import ConsensusScorer
+            # If you have your shap explainer class ready, import it here:
+            # from src.explainability.shap_explainer import BioSHAPExplainer
 
-        return 0
+            processed_dir = Path(os.path.abspath(project_root)) / "outputs" / "processed"
+            
+            # 2. Check if Phase 1 data files are generated and ready
+            if not (processed_dir / "X_train.parquet").exists():
+                logger.error("✗ Processed training data files not found. Please execute Phase 1 first!")
+                return 1
 
-    except Exception as e:
-        logger.error("Fatal error in Phase 1:", exc_info=True)
-        return 1
+            logger.info("Loading processed dataset partitions from Phase 1...")
+            X_train = pd.read_parquet(processed_dir / "X_train.parquet")
+            X_test = pd.read_parquet(processed_dir / "X_test.parquet")
+            y_train = pd.read_parquet(processed_dir / "y_train.parquet")["label"]
+            y_test = pd.read_parquet(processed_dir / "y_test.parquet")["label"]
 
+            # 3. Execute Dimensionality Reduction
+            logger.info("-" * 70)
+            logger.info("Executing Dimensionality Reduction (PCA & UMAP)...")
+            logger.info("-" * 70)
+            reducer = DimensionalityReducer(cfg)
+            embeddings = reducer.fit_transform(X_train, y_train)
+            test_embeddings = reducer.transform_test(X_test)
+
+            # Save coordinates
+            save_dataframe(embeddings["pca_train"], processed_dir / "pca_train.parquet", fmt="parquet")
+            save_dataframe(embeddings["umap_train"], processed_dir / "umap_train.parquet", fmt="parquet")
+            save_dataframe(test_embeddings["pca_test"], processed_dir / "pca_test.parquet", fmt="parquet")
+            save_dataframe(test_embeddings["umap_test"], processed_dir / "umap_test.parquet", fmt="parquet")
+            save_dataframe(embeddings["pca_variance"], processed_dir / "pca_variance.parquet", fmt="parquet")
+            logger.info("✓ Dimensionality reduction coordinates written successfully.")
+
+            # 4. Execute Biomarker Selection Engine
+            logger.info("-" * 70)
+            logger.info("Executing Statistical & Machine Learning Model Ensembles...")
+            logger.info("-" * 70)
+            ranker = BiomarkerRanker(cfg)
+            raw_rankings = ranker.compute_rankings(X_train, y_train)
+
+            # 5. Execute Consensus Scoring
+            scorer = ConsensusScorer(cfg)
+            final_consensus_rankings = scorer.calculate_consensus(raw_rankings)
+            save_dataframe(final_consensus_rankings, processed_dir / "consensus_rankings.parquet", fmt="parquet")
+            logger.info("✓ Consensus selection matrix generated and saved.")
+
+            logger.info("=" * 70)
+            logger.info("Phase 2 Pipeline Complete ✓")
+            logger.info("=" * 70)
+            return 0
+        except Exception as e:
+            logger.error("Fatal error in Phase 2 execution loop:", exc_info=True)
+            return 1
+
+
+def demo_mode():
+    """Fallback demo mode when real data is unavailable."""
+    logger.info("Demo Mode: Showing expected output structure")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
 
 def demo_mode():
     """
@@ -245,5 +251,4 @@ def demo_mode():
 
 
 if __name__ == "__main__":
-    import pandas as pd
     sys.exit(main())

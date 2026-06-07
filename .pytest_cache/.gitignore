@@ -1,0 +1,2 @@
+src/data/processed/*
+!src/data/processed/__init__.py

@@ -14,13 +14,13 @@ project:
 
 # ── Paths ─────────────────────────────────────────────────────
 paths:
-  raw_data:       "src/data/raw/GSE51981_series_matrix.txt"
-  processed_data: "src/data/processed"
-  outputs:        "outputs"
-  figures:        "outputs/figures"
-  reports:        "outputs/reports"
-  models:         "outputs/models"
-  logs:           "logs"
+  raw_data:       "../src/data/raw/GSE51981_series_matrix.txt"
+  processed_data: "../src/data/processed"
+  outputs:        "../outputs"
+  figures:        "../outputs/figures"
+  reports:        "../outputs/reports"
+  models:         "../outputs/models"
+  logs:           "../logs"
 
 # ── Dataset metadata ─────────────────────────────────────────
 dataset:

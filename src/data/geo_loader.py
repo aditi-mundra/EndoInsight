@@ -223,6 +223,9 @@ class GEOSeriesMatrixLoader:
     def _load_expression_matrix(self, data_start_line: int) -> ExpressionMatrix:
         """
         Read the tab-separated expression matrix starting at ``data_start_line``.
+        
+        Loads data as strings initially to handle textual probe IDs safely,
+        then converts expression values to float32 after cleanup.
 
         Returns:
             DataFrame with probe IDs as index and GSM accessions as columns,
@@ -230,26 +233,34 @@ class GEOSeriesMatrixLoader:
         """
         logger.info("Loading expression matrix (this may take a few seconds)…")
 
-        # Count lines in advance to show accurate logging
         with timer("expression matrix read"):
+            # Load as strings to handle probe IDs and footer safely
             df = pd.read_csv(
                 self.filepath,
                 sep="\t",
                 skiprows=data_start_line,
                 index_col=0,
+                dtype=str,  # Load as strings initially
                 na_values=["null", "NULL", "NA", ""],
-                dtype=np.float32,
-                # Stop reading at the table end marker
-                # pd.read_csv doesn't natively stop on sentinel rows;
-                # we handle the extra footer row after loading.
             )
 
-        # Drop the sentinel footer row (contains "!series_matrix_table_end")
+        # Remove footer rows (sentinel markers starting with "!")
         df = df[~df.index.astype(str).str.startswith("!")]
 
-        # Strip quotes from probe IDs and column names
+        # Strip surrounding quotes from index and column names
         df.index = df.index.str.strip('"')
         df.columns = df.columns.str.strip('"')
+
+        # Drop any remaining footer markers
+        footer_markers = ["!series_matrix_table_end", "!series_matrix_table_end\""]
+        df = df.drop(index=[m for m in footer_markers if m in df.index], errors="ignore")
+
+        # Now cast all data columns to float32
+        for col in df.columns:
+            try:
+                df[col] = pd.to_numeric(df[col], errors="coerce").astype(np.float32)
+            except Exception as e:
+                logger.warning("Failed to convert column %s to float32: %s", col, e)
 
         logger.info(
             "Expression matrix loaded: %d probes × %d samples | "

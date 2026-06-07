@@ -2049,3 +2049,1027 @@ Validation PASSED
 2026-06-07 14:51:42 | INFO     | src.utils.helpers | Saved parquet (5000 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\feature_names.parquet
 2026-06-07 14:51:42 | INFO     | __main__ | Processed data saved to C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed
 2026-06-07 14:51:42 | INFO     | __main__ | Phase 1 Pipeline Complete ✓
+2026-06-07 15:02:57 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:03:00 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:03:00 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:03:00 | INFO     | __main__ | ======================================================================
+2026-06-07 15:03:00 | INFO     | __main__ | EndoInsight Phase 1: Data Loading, Validation & Preprocessing
+2026-06-07 15:03:00 | INFO     | __main__ | ======================================================================
+2026-06-07 15:03:00 | INFO     | __main__ | Project root: C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight
+2026-06-07 15:03:00 | INFO     | __main__ | Configuration loaded: EndoInsight v1.0.0
+2026-06-07 15:03:00 | INFO     | __main__ | Random seed set to 42
+2026-06-07 15:03:00 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:00 | INFO     | __main__ | STEP 1: Loading GEO dataset
+2026-06-07 15:03:00 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:00 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:03:00 | INFO     | src.data.geo_loader | GEOSeriesMatrixLoader initialised | file=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\GSE51981_series_matrix.txt
+2026-06-07 15:03:00 | DEBUG    | src.data.geo_loader | Header lines: 69 | Data starts at line: 71
+2026-06-07 15:03:00 | DEBUG    | src.data.geo_loader | Series info extracted: ['title', 'accession', 'pubmed_id', 'summary', 'platform_id']
+2026-06-07 15:03:00 | DEBUG    | src.data.geo_loader | Raw metadata keys: ['sample_title', 'geo_accession', 'source_name', 'char_tissue', 'char_endometriosis/no_endometriosis', 'char_endometriosis_severity']
+2026-06-07 15:03:00 | INFO     | src.data.geo_loader | Loading expression matrix (this may take a few seconds)…
+2026-06-07 15:03:02 | INFO     | src.utils.helpers | [TIMER] expression matrix read                    2.722 s
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | Expression matrix loaded: 54675 probes × 148 samples | memory=33.9 MB
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | Metadata assembled: 148 samples | columns=['sample_title', 'source_name', 'tissue_phase', 'endometriosis_status', 'severity', 'pelvic_pathology', 'label', 'severity_ordinal']
+2026-06-07 15:03:08 | INFO     | src.utils.helpers | [TIMER] GEO load                                  7.811 s
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | Dataset: GSE51981 — Molecular Classification of Endometriosis and Disease Stage Using High-Dimensional Genomic Data
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | Platform: GPL570
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | PubMed: 25243856
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | Samples : 148
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | Probes  : 54675
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Endometriosis                       : 77
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Non-Endometriosis                   : 71
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Severity Moderate/Severe             : 49
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Severity Uterine Pelvic Pathology    : 37
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Severity No Uterine Pelvic Pathology : 34
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Severity Minimal/Mild                : 28
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Phase Proliferative Endometrial tissue : 64
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Phase Mid-Secretory Endometrial tissue : 50
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Phase Early Secretory Endometrial tissue : 30
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Phase Unknown                        : 2
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader |   Phase Late Secretory Endometrial tissue : 2
+2026-06-07 15:03:08 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:03:08 | INFO     | src.utils.helpers | [TIMER] Total load time                           7.847 s
+2026-06-07 15:03:08 | INFO     | __main__ | ✓ Dataset loaded successfully
+2026-06-07 15:03:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | __main__ | STEP 2: Validating dataset integrity
+2026-06-07 15:03:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Sample alignment: 148/148 shared.
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Expression range: [2.236, 16.592] | mean=4.647 | std=2.939
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 15:03:08 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   77 ( 52.0%)
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   71 ( 48.0%)
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Label integrity: all 148 binary labels consistent.
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | Validation complete | probes=54675 | samples=148 | warnings=1 | errors=0
+2026-06-07 15:03:08 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+============================================================
+2026-06-07 15:03:08 | INFO     | __main__ | ✓ Dataset validation passed
+2026-06-07 15:03:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:08 | INFO     | __main__ | STEP 3: Probe-to-gene mapping
+2026-06-07 15:03:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:08 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:03:08 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:03:08 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\hgu133plus2_annotation.csv
+2026-06-07 15:03:08 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 15:03:08 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 15:03:09 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 15:03:09 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 15:03:09 | INFO     | src.data.probe_mapper | Probe mapping: 54675 probes → 54675 unique gene symbols
+2026-06-07 15:03:09 | INFO     | src.data.probe_mapper | Aggregated 54675 probes → 54675 genes (strategy=max)
+2026-06-07 15:03:09 | INFO     | __main__ | ✓ Aggregated probes to genes
+2026-06-07 15:03:09 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:09 | INFO     | __main__ | STEP 4: Low-variance feature filtering
+2026-06-07 15:03:09 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:09 | INFO     | __main__ | Low-variance filtering: 54675 → 43740 features (removed bottom 20.0%)
+2026-06-07 15:03:09 | INFO     | __main__ | ✓ Low-variance filtering complete
+2026-06-07 15:03:09 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:09 | INFO     | __main__ | STEP 5: Running preprocessing pipeline
+2026-06-07 15:03:09 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:09 | INFO     | src.preprocessing.expression_preprocessor | Aligned to 148 shared samples.
+2026-06-07 15:03:09 | INFO     | src.preprocessing.expression_preprocessor | Missing value handling: (43740, 148) → (43740, 148)
+2026-06-07 15:03:10 | INFO     | src.preprocessing.expression_preprocessor | Low-variance filter (IQR p20): 43740 → 34992 probes (removed 8748).
+2026-06-07 15:03:10 | INFO     | src.preprocessing.expression_preprocessor | Per-sample z-score normalisation applied.
+2026-06-07 15:03:10 | INFO     | src.preprocessing.expression_preprocessor | Top-variance selection: 34992 → 5000 features.
+2026-06-07 15:03:10 | INFO     | src.preprocessing.expression_preprocessor | StandardScaler fit on training set; test set transformed.
+2026-06-07 15:03:10 | INFO     | src.utils.helpers | [TIMER] full preprocessing pipeline               0.802 s
+2026-06-07 15:03:10 | INFO     | src.preprocessing.expression_preprocessor | Train/test split: train=118 (pos=61/52%) | test=30 (pos=16/53%)
+2026-06-07 15:03:10 | INFO     | src.utils.helpers | [TIMER] Preprocessing                             0.803 s
+2026-06-07 15:03:10 | INFO     | __main__ | ✓ Preprocessing complete
+2026-06-07 15:03:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:10 | INFO     | __main__ | STEP 6: Saving processed data
+2026-06-07 15:03:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:03:12 | INFO     | src.utils.helpers | Saved parquet (118 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_train.parquet
+2026-06-07 15:03:13 | INFO     | src.utils.helpers | Saved parquet (30 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_test.parquet
+2026-06-07 15:03:13 | INFO     | src.utils.helpers | Saved parquet (118 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_train.parquet
+2026-06-07 15:03:13 | INFO     | src.utils.helpers | Saved parquet (30 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_test.parquet
+2026-06-07 15:03:13 | INFO     | src.utils.helpers | Saved parquet (148 rows × 8 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\metadata.parquet
+2026-06-07 15:03:13 | INFO     | src.utils.helpers | Saved parquet (5000 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\feature_names.parquet
+2026-06-07 15:03:13 | INFO     | __main__ | Processed data saved to C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed
+2026-06-07 15:03:13 | INFO     | __main__ | Phase 1 Pipeline Complete ✓
+2026-06-07 15:08:41 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:08:43 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:08:43 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:08:43 | INFO     | __main__ | ======================================================================
+2026-06-07 15:08:43 | INFO     | __main__ | EndoInsight Phase 1: Data Loading, Validation & Preprocessing
+2026-06-07 15:08:43 | INFO     | __main__ | ======================================================================
+2026-06-07 15:08:43 | INFO     | __main__ | Project root: C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight
+2026-06-07 15:08:43 | INFO     | __main__ | Configuration loaded: EndoInsight v1.0.0
+2026-06-07 15:08:43 | INFO     | __main__ | Random seed set to 42
+2026-06-07 15:08:43 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:08:43 | INFO     | __main__ | STEP 1: Loading GEO dataset
+2026-06-07 15:08:43 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:08:43 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:08:43 | INFO     | src.data.geo_loader | GEOSeriesMatrixLoader initialised | file=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\GSE51981_series_matrix.txt
+2026-06-07 15:08:43 | DEBUG    | src.data.geo_loader | Header lines: 69 | Data starts at line: 71
+2026-06-07 15:08:43 | DEBUG    | src.data.geo_loader | Series info extracted: ['title', 'accession', 'pubmed_id', 'summary', 'platform_id']
+2026-06-07 15:08:43 | DEBUG    | src.data.geo_loader | Raw metadata keys: ['sample_title', 'geo_accession', 'source_name', 'char_tissue', 'char_endometriosis/no_endometriosis', 'char_endometriosis_severity']
+2026-06-07 15:08:43 | INFO     | src.data.geo_loader | Loading expression matrix (this may take a few seconds)…
+2026-06-07 15:08:47 | INFO     | src.utils.helpers | [TIMER] expression matrix read                    3.488 s
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | Expression matrix loaded: 54675 probes × 148 samples | memory=33.9 MB
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | Metadata assembled: 148 samples | columns=['sample_title', 'source_name', 'tissue_phase', 'endometriosis_status', 'severity', 'pelvic_pathology', 'label', 'severity_ordinal']
+2026-06-07 15:08:53 | INFO     | src.utils.helpers | [TIMER] GEO load                                  9.603 s
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | Dataset: GSE51981 — Molecular Classification of Endometriosis and Disease Stage Using High-Dimensional Genomic Data
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | Platform: GPL570
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | PubMed: 25243856
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | Samples : 148
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | Probes  : 54675
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Endometriosis                       : 77
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Non-Endometriosis                   : 71
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Severity Moderate/Severe             : 49
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Severity Uterine Pelvic Pathology    : 37
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Severity No Uterine Pelvic Pathology : 34
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Severity Minimal/Mild                : 28
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Phase Proliferative Endometrial tissue : 64
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Phase Mid-Secretory Endometrial tissue : 50
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Phase Early Secretory Endometrial tissue : 30
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Phase Unknown                        : 2
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader |   Phase Late Secretory Endometrial tissue : 2
+2026-06-07 15:08:53 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:08:53 | INFO     | src.utils.helpers | [TIMER] Total load time                           9.633 s
+2026-06-07 15:08:53 | INFO     | __main__ | ✓ Dataset loaded successfully
+2026-06-07 15:08:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | __main__ | STEP 2: Validating dataset integrity
+2026-06-07 15:08:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Sample alignment: 148/148 shared.
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Expression range: [2.236, 16.592] | mean=4.647 | std=2.939
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 15:08:53 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   77 ( 52.0%)
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   71 ( 48.0%)
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Label integrity: all 148 binary labels consistent.
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | Validation complete | probes=54675 | samples=148 | warnings=1 | errors=0
+2026-06-07 15:08:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+============================================================
+2026-06-07 15:08:53 | INFO     | __main__ | ✓ Dataset validation passed
+2026-06-07 15:08:53 | WARNING  | __main__ | Warnings:
+2026-06-07 15:08:53 | WARNING  | __main__ |   • 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:08:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | __main__ | Dataset Statistics:
+2026-06-07 15:08:53 | INFO     | __main__ |   n_aligned_samples: 148
+2026-06-07 15:08:53 | INFO     | __main__ |   missing_pct: 0.0
+2026-06-07 15:08:53 | INFO     | __main__ |   probes_with_5pct_missing: 0
+2026-06-07 15:08:53 | INFO     | __main__ |   samples_with_10pct_missing: 0
+2026-06-07 15:08:53 | INFO     | __main__ |   expr_min: 2.236
+2026-06-07 15:08:53 | INFO     | __main__ |   expr_max: 16.592
+2026-06-07 15:08:53 | INFO     | __main__ |   expr_mean: 4.647
+2026-06-07 15:08:53 | INFO     | __main__ |   expr_std: 2.939
+2026-06-07 15:08:53 | INFO     | __main__ |   duplicate_probes: 0
+2026-06-07 15:08:53 | INFO     | __main__ |   duplicate_samples: 0
+2026-06-07 15:08:53 | INFO     | __main__ |   constant_probes: 1504
+2026-06-07 15:08:53 | INFO     | __main__ |   class_counts: {'Endometriosis': 77, 'Non-Endometriosis': 71}
+2026-06-07 15:08:53 | INFO     | __main__ |   label_mismatches: 0
+2026-06-07 15:08:53 | INFO     | __main__ |   n_probes: 54675
+2026-06-07 15:08:53 | INFO     | __main__ |   n_samples: 148
+2026-06-07 15:08:53 | INFO     | __main__ |   n_metadata_rows: 148
+2026-06-07 15:08:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:08:53 | INFO     | __main__ | STEP 3: Probe-to-gene mapping
+2026-06-07 15:08:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:42 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:12:45 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:12:45 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:12:45 | INFO     | __main__ | ======================================================================
+2026-06-07 15:12:45 | INFO     | __main__ | EndoInsight Phase 1: Data Loading, Validation & Preprocessing
+2026-06-07 15:12:45 | INFO     | __main__ | ======================================================================
+2026-06-07 15:12:45 | INFO     | __main__ | Project root: C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight
+2026-06-07 15:12:45 | INFO     | __main__ | Configuration loaded: EndoInsight v1.0.0
+2026-06-07 15:12:45 | INFO     | __main__ | Random seed set to 42
+2026-06-07 15:12:45 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:45 | INFO     | __main__ | STEP 1: Loading GEO dataset
+2026-06-07 15:12:45 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:45 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:12:45 | INFO     | src.data.geo_loader | GEOSeriesMatrixLoader initialised | file=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\GSE51981_series_matrix.txt
+2026-06-07 15:12:45 | DEBUG    | src.data.geo_loader | Header lines: 69 | Data starts at line: 71
+2026-06-07 15:12:45 | DEBUG    | src.data.geo_loader | Series info extracted: ['title', 'accession', 'pubmed_id', 'summary', 'platform_id']
+2026-06-07 15:12:45 | DEBUG    | src.data.geo_loader | Raw metadata keys: ['sample_title', 'geo_accession', 'source_name', 'char_tissue', 'char_endometriosis/no_endometriosis', 'char_endometriosis_severity']
+2026-06-07 15:12:45 | INFO     | src.data.geo_loader | Loading expression matrix (this may take a few seconds)…
+2026-06-07 15:12:48 | INFO     | src.utils.helpers | [TIMER] expression matrix read                    2.863 s
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | Expression matrix loaded: 54675 probes × 148 samples | memory=33.9 MB
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | Metadata assembled: 148 samples | columns=['sample_title', 'source_name', 'tissue_phase', 'endometriosis_status', 'severity', 'pelvic_pathology', 'label', 'severity_ordinal']
+2026-06-07 15:12:53 | INFO     | src.utils.helpers | [TIMER] GEO load                                  8.268 s
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | Dataset: GSE51981 — Molecular Classification of Endometriosis and Disease Stage Using High-Dimensional Genomic Data
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | Platform: GPL570
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | PubMed: 25243856
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | Samples : 148
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | Probes  : 54675
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Endometriosis                       : 77
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Non-Endometriosis                   : 71
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Severity Moderate/Severe             : 49
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Severity Uterine Pelvic Pathology    : 37
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Severity No Uterine Pelvic Pathology : 34
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Severity Minimal/Mild                : 28
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Phase Proliferative Endometrial tissue : 64
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Phase Mid-Secretory Endometrial tissue : 50
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Phase Early Secretory Endometrial tissue : 30
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Phase Unknown                        : 2
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader |   Phase Late Secretory Endometrial tissue : 2
+2026-06-07 15:12:53 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:12:53 | INFO     | src.utils.helpers | [TIMER] Total load time                           8.302 s
+2026-06-07 15:12:53 | INFO     | __main__ | [OK] Dataset loaded successfully
+2026-06-07 15:12:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | __main__ | STEP 2: Validating dataset integrity
+2026-06-07 15:12:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Sample alignment: 148/148 shared.
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Expression range: [2.236, 16.592] | mean=4.647 | std=2.939
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 15:12:53 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   77 ( 52.0%)
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   71 ( 48.0%)
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Label integrity: all 148 binary labels consistent.
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | Validation complete | probes=54675 | samples=148 | warnings=1 | errors=0
+2026-06-07 15:12:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+============================================================
+2026-06-07 15:12:53 | INFO     | __main__ | [OK] Dataset validation passed
+2026-06-07 15:12:53 | WARNING  | __main__ | Warnings:
+2026-06-07 15:12:53 | WARNING  | __main__ |   • 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:12:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | __main__ | Dataset Statistics:
+2026-06-07 15:12:53 | INFO     | __main__ |   n_aligned_samples: 148
+2026-06-07 15:12:53 | INFO     | __main__ |   missing_pct: 0.0
+2026-06-07 15:12:53 | INFO     | __main__ |   probes_with_5pct_missing: 0
+2026-06-07 15:12:53 | INFO     | __main__ |   samples_with_10pct_missing: 0
+2026-06-07 15:12:53 | INFO     | __main__ |   expr_min: 2.236
+2026-06-07 15:12:53 | INFO     | __main__ |   expr_max: 16.592
+2026-06-07 15:12:53 | INFO     | __main__ |   expr_mean: 4.647
+2026-06-07 15:12:53 | INFO     | __main__ |   expr_std: 2.939
+2026-06-07 15:12:53 | INFO     | __main__ |   duplicate_probes: 0
+2026-06-07 15:12:53 | INFO     | __main__ |   duplicate_samples: 0
+2026-06-07 15:12:53 | INFO     | __main__ |   constant_probes: 1504
+2026-06-07 15:12:53 | INFO     | __main__ |   class_counts: {'Endometriosis': 77, 'Non-Endometriosis': 71}
+2026-06-07 15:12:53 | INFO     | __main__ |   label_mismatches: 0
+2026-06-07 15:12:53 | INFO     | __main__ |   n_probes: 54675
+2026-06-07 15:12:53 | INFO     | __main__ |   n_samples: 148
+2026-06-07 15:12:53 | INFO     | __main__ |   n_metadata_rows: 148
+2026-06-07 15:12:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:53 | INFO     | __main__ | STEP 3: Probe-to-gene mapping
+2026-06-07 15:12:53 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:53 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:12:53 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:12:53 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\hgu133plus2_annotation.csv
+2026-06-07 15:12:53 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 15:12:53 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 15:12:54 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 15:12:54 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 15:12:54 | INFO     | src.data.probe_mapper | Probe mapping: 54675 probes → 54675 unique gene symbols
+2026-06-07 15:12:55 | INFO     | src.data.probe_mapper | Aggregated 54675 probes → 54675 genes (strategy=max)
+2026-06-07 15:12:55 | INFO     | __main__ | [OK] Aggregated probes to genes
+2026-06-07 15:12:55 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:55 | INFO     | __main__ | STEP 4: Low-variance feature filtering
+2026-06-07 15:12:55 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:55 | INFO     | __main__ | Low-variance filtering: 54675 -> 43740 features (removed bottom 20.0%)
+2026-06-07 15:12:55 | INFO     | __main__ | [OK] Low-variance filtering complete
+2026-06-07 15:12:55 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:55 | INFO     | __main__ | STEP 5: Running preprocessing pipeline
+2026-06-07 15:12:55 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | Aligned to 148 shared samples.
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | Missing value handling: (43740, 148) → (43740, 148)
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | Low-variance filter (IQR p20): 43740 → 34992 probes (removed 8748).
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | Per-sample z-score normalisation applied.
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | Top-variance selection: 34992 → 5000 features.
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | StandardScaler fit on training set; test set transformed.
+2026-06-07 15:12:55 | INFO     | src.utils.helpers | [TIMER] full preprocessing pipeline               0.569 s
+2026-06-07 15:12:55 | INFO     | src.preprocessing.expression_preprocessor | Train/test split: train=118 (pos=61/52%) | test=30 (pos=16/53%)
+2026-06-07 15:12:55 | INFO     | src.utils.helpers | [TIMER] Preprocessing                             0.571 s
+2026-06-07 15:12:55 | INFO     | __main__ | [OK] Preprocessing complete
+2026-06-07 15:12:55 | INFO     | __main__ |   Train set: 118 samples × 5000 features
+2026-06-07 15:12:55 | INFO     | __main__ |   Test set:  30 samples × 5000 features
+2026-06-07 15:12:55 | INFO     | __main__ | Train class distribution:
+2026-06-07 15:12:55 | INFO     | __main__ |   Endometriosis:     61 (51.7%)
+2026-06-07 15:12:55 | INFO     | __main__ |   Non-Endometriosis: 57 (48.3%)
+2026-06-07 15:12:55 | INFO     | __main__ | Test class distribution:
+2026-06-07 15:12:55 | INFO     | __main__ |   Endometriosis:     16 (53.3%)
+2026-06-07 15:12:55 | INFO     | __main__ |   Non-Endometriosis: 14 (46.7%)
+2026-06-07 15:12:55 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:55 | INFO     | __main__ | STEP 6: Saving processed data
+2026-06-07 15:12:55 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:12:57 | INFO     | src.utils.helpers | Saved parquet (118 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_train.parquet
+2026-06-07 15:12:59 | INFO     | src.utils.helpers | Saved parquet (30 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_test.parquet
+2026-06-07 15:12:59 | INFO     | src.utils.helpers | Saved parquet (118 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_train.parquet
+2026-06-07 15:12:59 | INFO     | src.utils.helpers | Saved parquet (30 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_test.parquet
+2026-06-07 15:12:59 | INFO     | src.utils.helpers | Saved parquet (148 rows × 8 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\metadata.parquet
+2026-06-07 15:12:59 | INFO     | src.utils.helpers | Saved parquet (5000 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\feature_names.parquet
+2026-06-07 15:12:59 | INFO     | __main__ | Processed data saved to C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed
+2026-06-07 15:12:59 | INFO     | __main__ | ======================================================================
+2026-06-07 15:12:59 | INFO     | __main__ | Phase 1 Pipeline Complete
+2026-06-07 15:12:59 | INFO     | __main__ | ======================================================================
+2026-06-07 15:12:59 | INFO     | __main__ | Next Steps:
+2026-06-07 15:12:59 | INFO     | __main__ |   Run Phase 2: python main.py --phase 2
+2026-06-07 15:12:59 | INFO     | __main__ | ======================================================================
+2026-06-07 15:13:15 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:13:17 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:13:17 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:13:17 | INFO     | __main__ | ======================================================================
+2026-06-07 15:13:17 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting
+2026-06-07 15:13:17 | INFO     | __main__ | ======================================================================
+2026-06-07 15:13:17 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:13:17 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 232, in run_phase_2
+    from src.dimensionality_reduction.dimensionality_reduction import DimensionalityReducer
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\dimensionality_reduction\dimensionality_reduction.py", line 29
+    logger.info(激活f"Fitting PCA with {n_pca} components...")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax
+2026-06-07 15:16:02 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:16:05 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:16:05 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:16:05 | INFO     | __main__ | ======================================================================
+2026-06-07 15:16:05 | INFO     | __main__ | EndoInsight Phase 1: Data Loading, Validation & Preprocessing
+2026-06-07 15:16:05 | INFO     | __main__ | ======================================================================
+2026-06-07 15:16:05 | INFO     | __main__ | Project root: C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight
+2026-06-07 15:16:05 | INFO     | __main__ | Configuration loaded: EndoInsight v1.0.0
+2026-06-07 15:16:05 | INFO     | __main__ | Random seed set to 42
+2026-06-07 15:16:05 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:05 | INFO     | __main__ | STEP 1: Loading GEO dataset
+2026-06-07 15:16:05 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:05 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:16:05 | INFO     | src.data.geo_loader | GEOSeriesMatrixLoader initialised | file=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\GSE51981_series_matrix.txt
+2026-06-07 15:16:05 | DEBUG    | src.data.geo_loader | Header lines: 69 | Data starts at line: 71
+2026-06-07 15:16:05 | DEBUG    | src.data.geo_loader | Series info extracted: ['title', 'accession', 'pubmed_id', 'summary', 'platform_id']
+2026-06-07 15:16:05 | DEBUG    | src.data.geo_loader | Raw metadata keys: ['sample_title', 'geo_accession', 'source_name', 'char_tissue', 'char_endometriosis/no_endometriosis', 'char_endometriosis_severity']
+2026-06-07 15:16:05 | INFO     | src.data.geo_loader | Loading expression matrix (this may take a few seconds)…
+2026-06-07 15:16:07 | INFO     | src.utils.helpers | [TIMER] expression matrix read                    2.633 s
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | Expression matrix loaded: 54675 probes × 148 samples | memory=33.9 MB
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | Metadata assembled: 148 samples | columns=['sample_title', 'source_name', 'tissue_phase', 'endometriosis_status', 'severity', 'pelvic_pathology', 'label', 'severity_ordinal']
+2026-06-07 15:16:13 | INFO     | src.utils.helpers | [TIMER] GEO load                                  8.072 s
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | Dataset: GSE51981 — Molecular Classification of Endometriosis and Disease Stage Using High-Dimensional Genomic Data
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | Platform: GPL570
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | PubMed: 25243856
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | Samples : 148
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | Probes  : 54675
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Endometriosis                       : 77
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Non-Endometriosis                   : 71
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Severity Moderate/Severe             : 49
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Severity Uterine Pelvic Pathology    : 37
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Severity No Uterine Pelvic Pathology : 34
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Severity Minimal/Mild                : 28
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Phase Proliferative Endometrial tissue : 64
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Phase Mid-Secretory Endometrial tissue : 50
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Phase Early Secretory Endometrial tissue : 30
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Phase Unknown                        : 2
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader |   Phase Late Secretory Endometrial tissue : 2
+2026-06-07 15:16:13 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:16:13 | INFO     | src.utils.helpers | [TIMER] Total load time                           8.109 s
+2026-06-07 15:16:13 | INFO     | __main__ | [OK] Dataset loaded successfully
+2026-06-07 15:16:13 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | __main__ | STEP 2: Validating dataset integrity
+2026-06-07 15:16:13 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Sample alignment: 148/148 shared.
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Expression range: [2.236, 16.592] | mean=4.647 | std=2.939
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 15:16:13 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   77 ( 52.0%)
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   71 ( 48.0%)
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Label integrity: all 148 binary labels consistent.
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | Validation complete | probes=54675 | samples=148 | warnings=1 | errors=0
+2026-06-07 15:16:13 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+============================================================
+2026-06-07 15:16:13 | INFO     | __main__ | [OK] Dataset validation passed
+2026-06-07 15:16:13 | WARNING  | __main__ | Warnings:
+2026-06-07 15:16:13 | WARNING  | __main__ |   • 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:16:13 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | __main__ | Dataset Statistics:
+2026-06-07 15:16:13 | INFO     | __main__ |   n_aligned_samples: 148
+2026-06-07 15:16:13 | INFO     | __main__ |   missing_pct: 0.0
+2026-06-07 15:16:13 | INFO     | __main__ |   probes_with_5pct_missing: 0
+2026-06-07 15:16:13 | INFO     | __main__ |   samples_with_10pct_missing: 0
+2026-06-07 15:16:13 | INFO     | __main__ |   expr_min: 2.236
+2026-06-07 15:16:13 | INFO     | __main__ |   expr_max: 16.592
+2026-06-07 15:16:13 | INFO     | __main__ |   expr_mean: 4.647
+2026-06-07 15:16:13 | INFO     | __main__ |   expr_std: 2.939
+2026-06-07 15:16:13 | INFO     | __main__ |   duplicate_probes: 0
+2026-06-07 15:16:13 | INFO     | __main__ |   duplicate_samples: 0
+2026-06-07 15:16:13 | INFO     | __main__ |   constant_probes: 1504
+2026-06-07 15:16:13 | INFO     | __main__ |   class_counts: {'Endometriosis': 77, 'Non-Endometriosis': 71}
+2026-06-07 15:16:13 | INFO     | __main__ |   label_mismatches: 0
+2026-06-07 15:16:13 | INFO     | __main__ |   n_probes: 54675
+2026-06-07 15:16:13 | INFO     | __main__ |   n_samples: 148
+2026-06-07 15:16:13 | INFO     | __main__ |   n_metadata_rows: 148
+2026-06-07 15:16:13 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:13 | INFO     | __main__ | STEP 3: Probe-to-gene mapping
+2026-06-07 15:16:13 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:13 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:16:13 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:16:13 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\hgu133plus2_annotation.csv
+2026-06-07 15:16:13 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 15:16:13 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 15:16:14 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 15:16:14 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 15:16:14 | INFO     | src.data.probe_mapper | Probe mapping: 54675 probes → 54675 unique gene symbols
+2026-06-07 15:16:14 | INFO     | src.data.probe_mapper | Aggregated 54675 probes → 54675 genes (strategy=max)
+2026-06-07 15:16:14 | INFO     | __main__ | [OK] Aggregated probes to genes
+2026-06-07 15:16:14 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:14 | INFO     | __main__ | STEP 4: Low-variance feature filtering
+2026-06-07 15:16:14 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:14 | INFO     | __main__ | Low-variance filtering: 54675 -> 43740 features (removed bottom 20.0%)
+2026-06-07 15:16:14 | INFO     | __main__ | [OK] Low-variance filtering complete
+2026-06-07 15:16:14 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:14 | INFO     | __main__ | STEP 5: Running preprocessing pipeline
+2026-06-07 15:16:14 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:14 | INFO     | src.preprocessing.expression_preprocessor | Aligned to 148 shared samples.
+2026-06-07 15:16:15 | INFO     | src.preprocessing.expression_preprocessor | Missing value handling: (43740, 148) → (43740, 148)
+2026-06-07 15:16:15 | INFO     | src.preprocessing.expression_preprocessor | Low-variance filter (IQR p20): 43740 → 34992 probes (removed 8748).
+2026-06-07 15:16:15 | INFO     | src.preprocessing.expression_preprocessor | Per-sample z-score normalisation applied.
+2026-06-07 15:16:15 | INFO     | src.preprocessing.expression_preprocessor | Top-variance selection: 34992 → 5000 features.
+2026-06-07 15:16:15 | INFO     | src.preprocessing.expression_preprocessor | StandardScaler fit on training set; test set transformed.
+2026-06-07 15:16:15 | INFO     | src.utils.helpers | [TIMER] full preprocessing pipeline               0.587 s
+2026-06-07 15:16:15 | INFO     | src.preprocessing.expression_preprocessor | Train/test split: train=118 (pos=61/52%) | test=30 (pos=16/53%)
+2026-06-07 15:16:15 | INFO     | src.utils.helpers | [TIMER] Preprocessing                             0.588 s
+2026-06-07 15:16:15 | INFO     | __main__ | [OK] Preprocessing complete
+2026-06-07 15:16:15 | INFO     | __main__ |   Train set: 118 samples × 5000 features
+2026-06-07 15:16:15 | INFO     | __main__ |   Test set:  30 samples × 5000 features
+2026-06-07 15:16:15 | INFO     | __main__ | Train class distribution:
+2026-06-07 15:16:15 | INFO     | __main__ |   Endometriosis:     61 (51.7%)
+2026-06-07 15:16:15 | INFO     | __main__ |   Non-Endometriosis: 57 (48.3%)
+2026-06-07 15:16:15 | INFO     | __main__ | Test class distribution:
+2026-06-07 15:16:15 | INFO     | __main__ |   Endometriosis:     16 (53.3%)
+2026-06-07 15:16:15 | INFO     | __main__ |   Non-Endometriosis: 14 (46.7%)
+2026-06-07 15:16:15 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:15 | INFO     | __main__ | STEP 6: Saving processed data
+2026-06-07 15:16:15 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:16:16 | INFO     | src.utils.helpers | Saved parquet (118 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_train.parquet
+2026-06-07 15:16:17 | INFO     | src.utils.helpers | Saved parquet (30 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_test.parquet
+2026-06-07 15:16:17 | INFO     | src.utils.helpers | Saved parquet (118 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_train.parquet
+2026-06-07 15:16:17 | INFO     | src.utils.helpers | Saved parquet (30 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_test.parquet
+2026-06-07 15:16:17 | INFO     | src.utils.helpers | Saved parquet (148 rows × 8 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\metadata.parquet
+2026-06-07 15:16:17 | INFO     | src.utils.helpers | Saved parquet (5000 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\feature_names.parquet
+2026-06-07 15:16:17 | INFO     | __main__ | Processed data saved to C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed
+2026-06-07 15:16:17 | INFO     | __main__ | ======================================================================
+2026-06-07 15:16:17 | INFO     | __main__ | Phase 1 Pipeline Complete
+2026-06-07 15:16:17 | INFO     | __main__ | ======================================================================
+2026-06-07 15:16:17 | INFO     | __main__ | Next Steps:
+2026-06-07 15:16:17 | INFO     | __main__ |   Run Phase 2: python main.py --phase 2
+2026-06-07 15:16:17 | INFO     | __main__ | ======================================================================
+2026-06-07 15:22:24 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:22:26 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:22:26 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:22:26 | INFO     | __main__ | ======================================================================
+2026-06-07 15:22:26 | INFO     | __main__ | EndoInsight Phase 1: Data Loading, Validation & Preprocessing
+2026-06-07 15:22:26 | INFO     | __main__ | ======================================================================
+2026-06-07 15:22:26 | INFO     | __main__ | Project root: C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight
+2026-06-07 15:22:26 | INFO     | __main__ | Configuration loaded: EndoInsight v1.0.0
+2026-06-07 15:22:26 | INFO     | __main__ | Random seed set to 42
+2026-06-07 15:22:26 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:26 | INFO     | __main__ | STEP 1: Loading GEO dataset
+2026-06-07 15:22:26 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:26 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:22:26 | INFO     | src.data.geo_loader | GEOSeriesMatrixLoader initialised | file=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\GSE51981_series_matrix.txt
+2026-06-07 15:22:26 | DEBUG    | src.data.geo_loader | Header lines: 69 | Data starts at line: 71
+2026-06-07 15:22:26 | DEBUG    | src.data.geo_loader | Series info extracted: ['title', 'accession', 'pubmed_id', 'summary', 'platform_id']
+2026-06-07 15:22:26 | DEBUG    | src.data.geo_loader | Raw metadata keys: ['sample_title', 'geo_accession', 'source_name', 'char_tissue', 'char_endometriosis/no_endometriosis', 'char_endometriosis_severity']
+2026-06-07 15:22:26 | INFO     | src.data.geo_loader | Loading expression matrix (this may take a few seconds)…
+2026-06-07 15:22:29 | INFO     | src.utils.helpers | [TIMER] expression matrix read                    2.919 s
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | Expression matrix loaded: 54675 probes × 148 samples | memory=33.9 MB
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | Metadata assembled: 148 samples | columns=['sample_title', 'source_name', 'tissue_phase', 'endometriosis_status', 'severity', 'pelvic_pathology', 'label', 'severity_ordinal']
+2026-06-07 15:22:35 | INFO     | src.utils.helpers | [TIMER] GEO load                                  8.693 s
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | Dataset: GSE51981 — Molecular Classification of Endometriosis and Disease Stage Using High-Dimensional Genomic Data
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | Platform: GPL570
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | PubMed: 25243856
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | Samples : 148
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | Probes  : 54675
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Endometriosis                       : 77
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Non-Endometriosis                   : 71
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Severity Moderate/Severe             : 49
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Severity Uterine Pelvic Pathology    : 37
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Severity No Uterine Pelvic Pathology : 34
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Severity Minimal/Mild                : 28
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | ------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Phase Proliferative Endometrial tissue : 64
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Phase Mid-Secretory Endometrial tissue : 50
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Phase Early Secretory Endometrial tissue : 30
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Phase Unknown                        : 2
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader |   Phase Late Secretory Endometrial tissue : 2
+2026-06-07 15:22:35 | INFO     | src.data.geo_loader | ============================================================
+2026-06-07 15:22:35 | INFO     | src.utils.helpers | [TIMER] Total load time                           8.728 s
+2026-06-07 15:22:35 | INFO     | __main__ | [OK] Dataset loaded successfully
+2026-06-07 15:22:35 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | __main__ | STEP 2: Validating dataset integrity
+2026-06-07 15:22:35 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Sample alignment: 148/148 shared.
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Expression range: [2.236, 16.592] | mean=4.647 | std=2.939
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 15:22:35 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   77 ( 52.0%)
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   71 ( 48.0%)
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Label integrity: all 148 binary labels consistent.
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | Validation complete | probes=54675 | samples=148 | warnings=1 | errors=0
+2026-06-07 15:22:35 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+============================================================
+2026-06-07 15:22:35 | INFO     | __main__ | [OK] Dataset validation passed
+2026-06-07 15:22:35 | WARNING  | __main__ | Warnings:
+2026-06-07 15:22:35 | WARNING  | __main__ |   • 1,504 probes have near-zero variance (threshold=1e-06) — will be filtered in preprocessing.
+2026-06-07 15:22:35 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | __main__ | Dataset Statistics:
+2026-06-07 15:22:35 | INFO     | __main__ |   n_aligned_samples: 148
+2026-06-07 15:22:35 | INFO     | __main__ |   missing_pct: 0.0
+2026-06-07 15:22:35 | INFO     | __main__ |   probes_with_5pct_missing: 0
+2026-06-07 15:22:35 | INFO     | __main__ |   samples_with_10pct_missing: 0
+2026-06-07 15:22:35 | INFO     | __main__ |   expr_min: 2.236
+2026-06-07 15:22:35 | INFO     | __main__ |   expr_max: 16.592
+2026-06-07 15:22:35 | INFO     | __main__ |   expr_mean: 4.647
+2026-06-07 15:22:35 | INFO     | __main__ |   expr_std: 2.939
+2026-06-07 15:22:35 | INFO     | __main__ |   duplicate_probes: 0
+2026-06-07 15:22:35 | INFO     | __main__ |   duplicate_samples: 0
+2026-06-07 15:22:35 | INFO     | __main__ |   constant_probes: 1504
+2026-06-07 15:22:35 | INFO     | __main__ |   class_counts: {'Endometriosis': 77, 'Non-Endometriosis': 71}
+2026-06-07 15:22:35 | INFO     | __main__ |   label_mismatches: 0
+2026-06-07 15:22:35 | INFO     | __main__ |   n_probes: 54675
+2026-06-07 15:22:35 | INFO     | __main__ |   n_samples: 148
+2026-06-07 15:22:35 | INFO     | __main__ |   n_metadata_rows: 148
+2026-06-07 15:22:35 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:35 | INFO     | __main__ | STEP 3: Probe-to-gene mapping
+2026-06-07 15:22:35 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:35 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:22:35 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:22:35 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\data\raw\hgu133plus2_annotation.csv
+2026-06-07 15:22:35 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 15:22:35 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 15:22:36 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 15:22:36 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 15:22:36 | INFO     | src.data.probe_mapper | Probe mapping: 54675 probes → 54675 unique gene symbols
+2026-06-07 15:22:36 | INFO     | src.data.probe_mapper | Aggregated 54675 probes → 54675 genes (strategy=max)
+2026-06-07 15:22:36 | INFO     | __main__ | [OK] Aggregated probes to genes
+2026-06-07 15:22:36 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:36 | INFO     | __main__ | STEP 4: Low-variance feature filtering
+2026-06-07 15:22:36 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:36 | INFO     | __main__ | Low-variance filtering: 54675 -> 43740 features (removed bottom 20.0%)
+2026-06-07 15:22:36 | INFO     | __main__ | [OK] Low-variance filtering complete
+2026-06-07 15:22:36 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:36 | INFO     | __main__ | STEP 5: Running preprocessing pipeline
+2026-06-07 15:22:36 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:36 | INFO     | src.preprocessing.expression_preprocessor | Aligned to 148 shared samples.
+2026-06-07 15:22:36 | INFO     | src.preprocessing.expression_preprocessor | Missing value handling: (43740, 148) → (43740, 148)
+2026-06-07 15:22:37 | INFO     | src.preprocessing.expression_preprocessor | Low-variance filter (IQR p20): 43740 → 34992 probes (removed 8748).
+2026-06-07 15:22:37 | INFO     | src.preprocessing.expression_preprocessor | Per-sample z-score normalisation applied.
+2026-06-07 15:22:37 | INFO     | src.preprocessing.expression_preprocessor | Top-variance selection: 34992 → 5000 features.
+2026-06-07 15:22:37 | INFO     | src.preprocessing.expression_preprocessor | StandardScaler fit on training set; test set transformed.
+2026-06-07 15:22:37 | INFO     | src.utils.helpers | [TIMER] full preprocessing pipeline               0.543 s
+2026-06-07 15:22:37 | INFO     | src.preprocessing.expression_preprocessor | Train/test split: train=118 (pos=61/52%) | test=30 (pos=16/53%)
+2026-06-07 15:22:37 | INFO     | src.utils.helpers | [TIMER] Preprocessing                             0.544 s
+2026-06-07 15:22:37 | INFO     | __main__ | [OK] Preprocessing complete
+2026-06-07 15:22:37 | INFO     | __main__ |   Train set: 118 samples × 5000 features
+2026-06-07 15:22:37 | INFO     | __main__ |   Test set:  30 samples × 5000 features
+2026-06-07 15:22:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:37 | INFO     | __main__ | STEP 6: Saving processed data
+2026-06-07 15:22:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:22:38 | INFO     | src.utils.helpers | Saved parquet (118 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_train.parquet
+2026-06-07 15:22:40 | INFO     | src.utils.helpers | Saved parquet (30 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\X_test.parquet
+2026-06-07 15:22:40 | INFO     | src.utils.helpers | Saved parquet (118 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_train.parquet
+2026-06-07 15:22:40 | INFO     | src.utils.helpers | Saved parquet (30 rows × 1 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\y_test.parquet
+2026-06-07 15:22:40 | INFO     | src.utils.helpers | Saved parquet (148 rows × 8 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\metadata.parquet
+2026-06-07 15:22:40 | INFO     | src.utils.helpers | Saved parquet (5000 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\feature_names.parquet
+2026-06-07 15:22:40 | INFO     | __main__ | Processed data saved to C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed
+2026-06-07 15:22:40 | INFO     | __main__ | ======================================================================
+2026-06-07 15:22:40 | INFO     | __main__ | Phase 1 Pipeline Complete
+2026-06-07 15:22:40 | INFO     | __main__ | ======================================================================
+2026-06-07 15:24:25 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:24:27 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:24:27 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:24:27 | INFO     | __main__ | ======================================================================
+2026-06-07 15:24:27 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:24:27 | INFO     | __main__ | ======================================================================
+2026-06-07 15:24:27 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:24:27 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 174, in run_phase_2
+    from src.dimensionality_reduction.dimensionality_reduction import DimensionalityReducer
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\dimensionality_reduction\dimensionality_reduction.py", line 29
+    logger.info(激活f"Fitting PCA with {n_pca} components...")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax
+2026-06-07 15:26:16 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:26:18 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:26:18 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:26:18 | INFO     | __main__ | ======================================================================
+2026-06-07 15:26:18 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:26:18 | INFO     | __main__ | ======================================================================
+2026-06-07 15:26:18 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:26:35 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 175, in run_phase_2
+    from src.biomarker_discovery.biomarker_ranker import BiomarkerRanker
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\biomarker_discovery\biomarker_ranker.py", line 8, in <module>
+    from xgboost import XGBClassifier
+ModuleNotFoundError: No module named 'xgboost'
+2026-06-07 15:28:38 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:28:39 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:28:39 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:28:39 | INFO     | __main__ | ======================================================================
+2026-06-07 15:28:39 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:28:39 | INFO     | __main__ | ======================================================================
+2026-06-07 15:28:39 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:28:53 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 176, in run_phase_2
+    from src.biomarker_discovery.consensus_scorer import ConsensusScorer
+ModuleNotFoundError: No module named 'src.biomarker_discovery.consensus_scorer'
+2026-06-07 15:29:48 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:29:50 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:29:50 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:29:50 | INFO     | __main__ | ======================================================================
+2026-06-07 15:29:50 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:29:50 | INFO     | __main__ | ======================================================================
+2026-06-07 15:29:50 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:30:05 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 177, in run_phase_2
+    from src.explainability.shap_explainer import BioSHAPExplainer
+ImportError: cannot import name 'BioSHAPExplainer' from 'src.explainability.shap_explainer' (C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\explainability\shap_explainer.py)
+2026-06-07 15:34:29 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:34:31 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:34:31 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:34:31 | INFO     | __main__ | ======================================================================
+2026-06-07 15:34:31 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:34:31 | INFO     | __main__ | ======================================================================
+2026-06-07 15:34:31 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:34:46 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 179, in run_phase_2
+    from src.report_generator.report_generator import ExecutiveReportGenerator
+ModuleNotFoundError: No module named 'src.report_generator'
+2026-06-07 15:36:36 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:36:38 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:36:38 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:36:38 | INFO     | __main__ | ======================================================================
+2026-06-07 15:36:38 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:36:38 | INFO     | __main__ | ======================================================================
+2026-06-07 15:36:38 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:36:51 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 179, in run_phase_2
+    from src.report_generator.report_generator import ExecutiveReportGenerator
+ModuleNotFoundError: No module named 'src.report_generator.report_generator'; 'src.report_generator' is not a package
+2026-06-07 15:40:59 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:41:01 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:41:01 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:41:01 | INFO     | __main__ | ======================================================================
+2026-06-07 15:41:01 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:41:01 | INFO     | __main__ | ======================================================================
+2026-06-07 15:41:01 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:41:17 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 179, in run_phase_2
+    from src.report_generator.report_generator import ExecutiveReportGenerator
+ImportError: cannot import name 'ExecutiveReportGenerator' from 'src.report_generator.report_generator' (C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\report_generator\report_generator.py)
+2026-06-07 15:44:07 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:44:09 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:44:09 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:44:09 | INFO     | __main__ | ======================================================================
+2026-06-07 15:44:09 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:44:09 | INFO     | __main__ | ======================================================================
+2026-06-07 15:44:09 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:44:27 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:44:27 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:44:27 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:44:27 | INFO     | src.dimensionality_reduction.dimensionality_reduction | Initializing Dimensionality Reduction (PCA & UMAP)...
+2026-06-07 15:44:27 | INFO     | src.dimensionality_reduction.dimensionality_reduction | Fitting PCA with 50 components...
+2026-06-07 15:44:27 | INFO     | src.dimensionality_reduction.dimensionality_reduction | PCA Total Explained Variance (Top 50 PCs): 0.9484
+2026-06-07 15:44:27 | INFO     | src.dimensionality_reduction.dimensionality_reduction | Fitting UMAP embedding...
+2026-06-07 15:44:45 | INFO     | src.dimensionality_reduction.dimensionality_reduction | Transforming test set through fitted embeddings...
+2026-06-07 15:44:50 | INFO     | src.utils.helpers | [TIMER] Dimensionality reduction                  22.699 s
+2026-06-07 15:44:50 | INFO     | src.utils.helpers | Saved parquet (118 rows × 50 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pca_train.parquet
+2026-06-07 15:44:50 | INFO     | src.utils.helpers | Saved parquet (118 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\umap_train.parquet
+2026-06-07 15:44:50 | INFO     | src.utils.helpers | Saved parquet (30 rows × 50 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pca_test.parquet
+2026-06-07 15:44:50 | INFO     | src.utils.helpers | Saved parquet (30 rows × 2 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\umap_test.parquet
+2026-06-07 15:44:50 | INFO     | src.utils.helpers | Saved parquet (50 rows × 3 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pca_variance.parquet
+2026-06-07 15:44:50 | INFO     | __main__ | [OK] Dimensionality reduction profiles computed and saved.
+2026-06-07 15:44:50 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:44:50 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:44:50 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:44:50 | INFO     | src.biomarker_discovery.biomarker_ranker | Starting Biomarker Feature Selection using methods: ['t_test', 'mann_whitney', 'random_forest', 'xgboost', 'lasso']
+2026-06-07 15:44:50 | INFO     | src.biomarker_discovery.biomarker_ranker | Calculating parametric Welch T-Test p-values...
+2026-06-07 15:44:50 | INFO     | src.biomarker_discovery.biomarker_ranker | Calculating non-parametric Mann-Whitney U p-values...
+2026-06-07 15:44:56 | INFO     | src.biomarker_discovery.biomarker_ranker | Training Random Forest Classifier for Gini importance extraction...
+2026-06-07 15:44:58 | INFO     | src.biomarker_discovery.biomarker_ranker | Training XGBoost Classifier for gain-based metric extraction...
+2026-06-07 15:45:15 | INFO     | src.biomarker_discovery.biomarker_ranker | Training scaled L1-Penalized Logistic Regression (LASSO)...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.biomarker_ranker | Fusing mathematical feature vectors into cross-method Consensus Scores...
+2026-06-07 15:45:16 | INFO     | src.utils.helpers | [TIMER] Biomarker ranking                         25.812 s
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Initializing consensus scoring engine...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Ranking features via inverted T-test p-values...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Ranking features via inverted Mann-Whitney U p-values...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Ranking features via Random Forest Gini importances...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Ranking features via XGBoost gain metrics...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Ranking features via absolute LASSO weights...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Aggregating 5 feature ranking metrics into global Consensus Score...
+2026-06-07 15:45:16 | INFO     | src.biomarker_discovery.consensus_scorer | Consensus scoring complete. Identified top 50 biomarkers.
+2026-06-07 15:45:16 | INFO     | src.utils.helpers | [TIMER] Consensus scoring                         0.013 s
+2026-06-07 15:45:16 | INFO     | src.utils.helpers | Saved parquet (5000 rows × 9 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\consensus_rankings.parquet
+2026-06-07 15:45:16 | INFO     | __main__ | [OK] Cross-validated consensus feature matrix saved.
+2026-06-07 15:45:16 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:45:16 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:45:16 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:45:16 | INFO     | src.explainability.shap_explainer | BioSHAPExplainer: Initializing tree baseline estimation...
+2026-06-07 15:45:17 | INFO     | src.utils.helpers | [TIMER] SHAP value computation                    0.951 s
+2026-06-07 15:45:17 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\explainability\shap_explainer.py", line 85, in __init__
+    import shap
+ModuleNotFoundError: No module named 'shap'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 250, in run_phase_2
+    shap_data = explainer.fit_explain(X_train, y_train, X_test)
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\explainability\shap_explainer.py", line 364, in fit_explain
+    explainer = SHAPExplainer(model=model, model_name="RandomForest_Ensemble")
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\explainability\shap_explainer.py", line 88, in __init__
+    raise ImportError("shap is required: pip install shap") from exc
+ImportError: shap is required: pip install shap
+2026-06-07 15:45:53 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:45:55 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:45:55 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:45:55 | INFO     | __main__ | ======================================================================
+2026-06-07 15:45:55 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:45:55 | INFO     | __main__ | ======================================================================
+2026-06-07 15:45:55 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:46:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:10 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:46:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:10 | INFO     | __main__ | [SKIP] Manifold embedding profiles found on disk. Loading cached structures.
+2026-06-07 15:46:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:10 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:46:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:10 | INFO     | __main__ | [SKIP] Consensus rankings found on disk. Loading cached matrix.
+2026-06-07 15:46:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:10 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:46:10 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:10 | INFO     | src.explainability.shap_explainer | BioSHAPExplainer: Initializing tree baseline estimation...
+2026-06-07 15:46:14 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:46:14 | INFO     | src.explainability.shap_explainer | BioSHAPExplainer: Processing training attribution structures...
+2026-06-07 15:46:16 | INFO     | src.utils.helpers | [TIMER] SHAP explain [RandomForest_Ensemble]      1.974 s
+2026-06-07 15:46:16 | INFO     | src.explainability.shap_explainer | SHAP explain done | model=RandomForest_Ensemble | samples=118 | top5=['206834_at', '235102_x_at', '212225_at', '218360_at', '236778_at']
+2026-06-07 15:46:16 | INFO     | src.explainability.shap_explainer | BioSHAPExplainer: Processing validation out-of-sample structures...
+2026-06-07 15:46:16 | INFO     | src.utils.helpers | [TIMER] SHAP explain [RandomForest_Ensemble]      0.201 s
+2026-06-07 15:46:16 | INFO     | src.explainability.shap_explainer | SHAP explain done | model=RandomForest_Ensemble | samples=30 | top5=['206834_at', '235102_x_at', '212225_at', '218360_at', '1553106_at']
+2026-06-07 15:46:16 | INFO     | src.utils.helpers | [TIMER] SHAP value computation                    5.882 s
+2026-06-07 15:46:17 | INFO     | src.utils.helpers | Saved parquet (118 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\shap_values_train.parquet
+2026-06-07 15:46:18 | INFO     | src.utils.helpers | Saved parquet (30 rows × 5000 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\shap_values_test.parquet
+2026-06-07 15:46:18 | INFO     | __main__ | [OK] SHAP matrices successfully generated.
+2026-06-07 15:46:18 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:18 | INFO     | __main__ | STEP 4: Executing Functional Pathway Enrichment Analysis
+2026-06-07 15:46:18 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:46:18 | INFO     | src.utils.helpers | [TIMER] Pathway enrichment                        0.000 s
+2026-06-07 15:46:18 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 266, in run_phase_2
+    analyzer = PathwayAnalyzer(cfg)
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\src\pathway_analysis\pathway_analysis.py", line 401, in __init__
+    self.cfg      = load_config(config_path)
+                    ~~~~~~~~~~~^^^^^^^^^^^^^
+TypeError: unhashable type: 'DotDict'
+2026-06-07 15:48:48 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:48:50 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:48:50 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:48:50 | INFO     | __main__ | ======================================================================
+2026-06-07 15:48:50 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:48:50 | INFO     | __main__ | ======================================================================
+2026-06-07 15:48:50 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | [SKIP] Manifold embedding profiles found on disk. Loading cached structures.
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | [SKIP] Consensus rankings found on disk. Loading cached matrix.
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | [SKIP] SHAP explainability calculation found on disk. Skipping step.
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | __main__ | STEP 4: Executing Functional Pathway Enrichment Analysis
+2026-06-07 15:49:08 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:49:08 | INFO     | src.utils.helpers | [TIMER] Pathway enrichment                        0.000 s
+2026-06-07 15:49:08 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 267, in run_phase_2
+    pathway_results = analyzer.run_enrichment(final_consensus_rankings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PathwayAnalyzer' object has no attribute 'run_enrichment'
+2026-06-07 15:52:19 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:52:23 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:52:23 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:52:23 | INFO     | __main__ | ======================================================================
+2026-06-07 15:52:23 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:52:23 | INFO     | __main__ | ======================================================================
+2026-06-07 15:52:23 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | [SKIP] Manifold embedding profiles found on disk. Loading cached structures.
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | [SKIP] Consensus rankings found on disk. Loading cached matrix.
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | [SKIP] SHAP explainability calculation found on disk. Skipping step.
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | __main__ | STEP 4: Executing Functional Pathway Enrichment Analysis
+2026-06-07 15:52:39 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:52:39 | INFO     | src.pathway_analysis.pathway_analysis | PathwayAnalyzer.run() | n_genes=5000 | libraries=['KEGG_2021_Human', 'GO_Biological_Process_2023', 'Reactome_2022', 'MSigDB_Hallmark_2020']
+2026-06-07 15:52:39 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): maayanlab.cloud:443
+2026-06-07 15:52:40 | DEBUG    | urllib3.connectionpool | https://maayanlab.cloud:443 "POST /Enrichr/addList HTTP/1.1" 400 1156
+2026-06-07 15:52:40 | INFO     | src.utils.helpers | [TIMER] Enrichr enrichment                        1.178 s
+2026-06-07 15:52:40 | WARNING  | src.pathway_analysis.pathway_analysis | Enrichr unavailable (400 Client Error:  for url: https://maayanlab.cloud/Enrichr/addList) — using local ORA.
+2026-06-07 15:52:40 | INFO     | src.pathway_analysis.pathway_analysis | Local ORA: 0 rows | 0 significant
+2026-06-07 15:52:40 | INFO     | src.utils.helpers | [TIMER] Local ORA                                 0.001 s
+2026-06-07 15:52:40 | INFO     | src.utils.helpers | [TIMER] Pathway enrichment                        1.181 s
+2026-06-07 15:52:40 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 269, in run_phase_2
+    save_dataframe(pathway_results["kegg"], processed_dir / "pathway_kegg_results.parquet", fmt="parquet")
+                   ~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: 'EnrichmentReport' object is not subscriptable
+2026-06-07 15:55:17 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:55:19 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:55:19 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:55:19 | INFO     | __main__ | ======================================================================
+2026-06-07 15:55:19 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:55:19 | INFO     | __main__ | ======================================================================
+2026-06-07 15:55:19 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | [SKIP] Manifold embedding profiles found on disk. Loading cached structures.
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | [SKIP] Consensus rankings found on disk. Loading cached matrix.
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | [SKIP] SHAP explainability calculation found on disk. Skipping step.
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | __main__ | STEP 4: Executing Functional Pathway Enrichment Analysis
+2026-06-07 15:55:37 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:55:37 | INFO     | src.pathway_analysis.pathway_analysis | PathwayAnalyzer.run() | n_genes=5000 | libraries=['KEGG_2021_Human', 'GO_Biological_Process_2023', 'Reactome_2022', 'MSigDB_Hallmark_2020']
+2026-06-07 15:55:37 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): maayanlab.cloud:443
+2026-06-07 15:55:38 | DEBUG    | urllib3.connectionpool | https://maayanlab.cloud:443 "POST /Enrichr/addList HTTP/1.1" 400 1156
+2026-06-07 15:55:38 | INFO     | src.utils.helpers | [TIMER] Enrichr enrichment                        0.814 s
+2026-06-07 15:55:38 | WARNING  | src.pathway_analysis.pathway_analysis | Enrichr unavailable (400 Client Error:  for url: https://maayanlab.cloud/Enrichr/addList) — using local ORA.
+2026-06-07 15:55:38 | INFO     | src.pathway_analysis.pathway_analysis | Local ORA: 0 rows | 0 significant
+2026-06-07 15:55:38 | INFO     | src.utils.helpers | [TIMER] Local ORA                                 0.002 s
+2026-06-07 15:55:38 | INFO     | src.utils.helpers | [TIMER] Pathway enrichment                        0.819 s
+2026-06-07 15:55:38 | INFO     | src.utils.helpers | Saved parquet (0 rows × 0 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pathway_kegg_results.parquet
+2026-06-07 15:55:38 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 271, in run_phase_2
+    save_dataframe(pathway_results.results["GO_Biological_Process_2023"], processed_dir / "pathway_go_bp_results.parquet", fmt="parquet")
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'GO_Biological_Process_2023'
+2026-06-07 15:56:28 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:56:31 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:56:31 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:56:31 | INFO     | __main__ | ======================================================================
+2026-06-07 15:56:31 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:56:31 | INFO     | __main__ | ======================================================================
+2026-06-07 15:56:31 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | [SKIP] Manifold embedding profiles found on disk. Loading cached structures.
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | [SKIP] Consensus rankings found on disk. Loading cached matrix.
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | [SKIP] SHAP explainability calculation found on disk. Skipping step.
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | __main__ | STEP 4: Executing Functional Pathway Enrichment Analysis
+2026-06-07 15:56:47 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:56:47 | INFO     | src.pathway_analysis.pathway_analysis | PathwayAnalyzer.run() | n_genes=5000 | libraries=['KEGG_2021_Human', 'GO_Biological_Process_2023', 'Reactome_2022', 'MSigDB_Hallmark_2020']
+2026-06-07 15:56:47 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): maayanlab.cloud:443
+2026-06-07 15:56:48 | DEBUG    | urllib3.connectionpool | https://maayanlab.cloud:443 "POST /Enrichr/addList HTTP/1.1" 400 1156
+2026-06-07 15:56:48 | INFO     | src.utils.helpers | [TIMER] Enrichr enrichment                        0.917 s
+2026-06-07 15:56:48 | WARNING  | src.pathway_analysis.pathway_analysis | Enrichr unavailable (400 Client Error:  for url: https://maayanlab.cloud/Enrichr/addList) — using local ORA.
+2026-06-07 15:56:48 | INFO     | src.pathway_analysis.pathway_analysis | Local ORA: 0 rows | 0 significant
+2026-06-07 15:56:48 | INFO     | src.utils.helpers | [TIMER] Local ORA                                 0.001 s
+2026-06-07 15:56:48 | INFO     | src.utils.helpers | [TIMER] Pathway enrichment                        0.920 s
+2026-06-07 15:56:48 | INFO     | src.utils.helpers | Saved parquet (0 rows × 0 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pathway_kegg_results.parquet
+2026-06-07 15:56:48 | ERROR    | __main__ | Fatal error in Phase 2:
+Traceback (most recent call last):
+  File "C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\main.py", line 271, in run_phase_2
+    save_dataframe(pathway_results["go_bp"], processed_dir / "pathway_go_bp_results.parquet", fmt="parquet")
+                   ~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'EnrichmentReport' object is not subscriptable
+2026-06-07 15:59:26 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 15:59:28 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 15:59:28 | DEBUG    | src.utils.helpers | Global random seed set to 42
+2026-06-07 15:59:28 | INFO     | __main__ | ======================================================================
+2026-06-07 15:59:28 | INFO     | __main__ | EndoInsight Phase 2: ML Stack, Explainability & Reporting Engine
+2026-06-07 15:59:28 | INFO     | __main__ | ======================================================================
+2026-06-07 15:59:28 | INFO     | __main__ | Loading Phase 2 analysis modules...
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | STEP 1: Computing Manifold Coordinates (PCA & UMAP)
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | [SKIP] Manifold embedding profiles found on disk. Loading cached structures.
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | STEP 2: Running Biomarker Selection Models
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | [SKIP] Consensus rankings found on disk. Loading cached matrix.
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | STEP 3: Running Model Explainability Pipeline (SHAP)
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | [SKIP] SHAP explainability calculation found on disk. Skipping step.
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | STEP 4: Executing Functional Pathway Enrichment Analysis
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | src.pathway_analysis.pathway_analysis | PathwayAnalyzer.run() | n_genes=5000 | libraries=['KEGG_2021_Human', 'GO_Biological_Process_2023', 'Reactome_2022', 'MSigDB_Hallmark_2020']
+2026-06-07 15:59:46 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): maayanlab.cloud:443
+2026-06-07 15:59:46 | DEBUG    | urllib3.connectionpool | https://maayanlab.cloud:443 "POST /Enrichr/addList HTTP/1.1" 400 1156
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | [TIMER] Enrichr enrichment                        0.657 s
+2026-06-07 15:59:46 | WARNING  | src.pathway_analysis.pathway_analysis | Enrichr unavailable (400 Client Error:  for url: https://maayanlab.cloud/Enrichr/addList) — using local ORA.
+2026-06-07 15:59:46 | INFO     | src.pathway_analysis.pathway_analysis | Local ORA: 0 rows | 0 significant
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | [TIMER] Local ORA                                 0.001 s
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | [TIMER] Pathway enrichment                        0.660 s
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | Saved parquet (0 rows × 0 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pathway_kegg_results.parquet
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | Saved parquet (0 rows × 0 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pathway_go_bp_results.parquet
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | Saved parquet (0 rows × 0 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pathway_reactome_results.parquet
+2026-06-07 15:59:46 | INFO     | src.utils.helpers | Saved parquet (0 rows × 0 cols) → C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\processed\pathway_hallmark_results.parquet
+2026-06-07 15:59:46 | INFO     | __main__ | [OK] Pathway enrichment profiles compiled successfully.
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:46 | INFO     | __main__ | STEP 5: Compiling Executive Diagnostics Report
+2026-06-07 15:59:46 | INFO     | __main__ | ----------------------------------------------------------------------
+2026-06-07 15:59:47 | INFO     | src.report_generator.report_generator | ExecutiveReportGenerator successfully loaded all analytical variables.
+2026-06-07 15:59:47 | INFO     | src.report_generator.report_generator | Markdown executive report successfully rendered to disk.
+2026-06-07 15:59:47 | INFO     | src.report_generator.report_generator | JSON analytical machine schema structure written successfully.
+2026-06-07 15:59:47 | INFO     | src.report_generator.report_generator | HTML interactive summary report successfully compiled to disk.
+2026-06-07 15:59:47 | INFO     | src.utils.helpers | [TIMER] Report generation                         0.678 s
+2026-06-07 15:59:47 | INFO     | __main__ | [OK] Analytics compilation engine complete.
+2026-06-07 15:59:47 | INFO     | __main__ | ======================================================================
+2026-06-07 15:59:47 | INFO     | __main__ | Phase 2 Analytical Sequence Complete ✓
+2026-06-07 15:59:47 | INFO     | __main__ | Final Diagnostic Report Ready At: C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\outputs\reports\analysis_report.html
+2026-06-07 15:59:47 | INFO     | __main__ | ======================================================================

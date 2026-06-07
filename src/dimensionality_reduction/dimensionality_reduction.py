@@ -26,7 +26,7 @@ class DimensionalityReducer:
         # Handle small sample size constraints dynamically if needed
         n_pca = min(n_pca, X_train.shape[0], X_train.shape[1])
         
-        logger.info(激活f"Fitting PCA with {n_pca} components...")
+        logger.info(f"Fitting PCA with {n_pca} components...")
         self.pca = PCA(n_components=n_pca, whiten=self.pca_params.get("whiten", False))
         pca_train = self.pca.fit_transform(X_train)
         

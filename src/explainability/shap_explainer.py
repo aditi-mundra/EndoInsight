@@ -339,3 +339,38 @@ class MultiModelSHAPExplainer:
         df = df.reset_index()
         df["consensus_rank"] = df.index + 1
         return df
+
+
+# ── Bridge Interface for main.py Orchestration ─────────────────────────────
+
+class BioSHAPExplainer:
+    """
+    Pipeline integration class matching main.py requirements.
+    Trains underlying baseline tree assemblies and uses the native SHAPExplainer
+    to generate data-frame matrix representations.
+    """
+    def __init__(self, config: dict) -> None:
+        self.config = config
+
+    def fit_explain(self, X_train: pd.DataFrame, y_train: pd.Series, X_test: pd.DataFrame) -> dict[str, pd.DataFrame]:
+        from sklearn.ensemble import RandomForestClassifier
+
+        logger.info("BioSHAPExplainer: Initializing tree baseline estimation...")
+        # Fits a robust tree ensemble to act as the primary estimator for TreeSHAP tracking
+        model = RandomForestClassifier(n_estimators=100, random_state=42)
+        model.fit(X_train, y_train)
+
+        # Instantiate native pipeline SHAP architecture seamlessly
+        explainer = SHAPExplainer(model=model, model_name="RandomForest_Ensemble")
+
+        logger.info("BioSHAPExplainer: Processing training attribution structures...")
+        train_result = explainer.explain(X_train)
+
+        logger.info("BioSHAPExplainer: Processing validation out-of-sample structures...")
+        test_result = explainer.explain(X_test)
+
+        # Return extracted matrix representations matching the expected keys in main.py
+        return {
+            "values_train": train_result.shap_df,
+            "values_test": test_result.shap_df
+        }

@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "project": "EndoInsight",
+    "version": "1.0.0",
+    "accession": "GSE51981",
+    "generated": "2026-06-07T15:59:47.651040"
+  },
+  "dataset": {
+    "n_samples": 148,
+    "class_dist": {
+      "Endometriosis": 77,
+      "Non-Endometriosis": 71
+    },
+    "severity": {
+      "Moderate/Severe": 49,
+      "Uterine Pelvic Pathology": 37,
+      "No Uterine Pelvic Pathology": 34,
+      "Minimal/Mild": 28
+    }
+  },
+  "top_biomarkers": [],
+  "shap_top15": [],
+  "pathway_top20": []
+}

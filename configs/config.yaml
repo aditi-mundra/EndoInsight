@@ -1,0 +1,157 @@
+# ============================================================
+# configs/config.yaml
+# EndoInsight — Central configuration
+# All paths are relative to the project root.
+# ============================================================
+
+project:
+  name: "EndoInsight"
+  version: "1.0.0"
+  description: "Explainable Biomarker & Pathway Discovery for Endometriosis"
+  geo_accession: "GSE51981"
+  platform: "GPL570"           # Affymetrix HG-U133 Plus 2.0
+  random_seed: 42
+
+# ── Paths ─────────────────────────────────────────────────────
+paths:
+  raw_data:       "data/raw/GSE51981_series_matrix.txt"
+  processed_data: "data/processed"
+  outputs:        "outputs"
+  figures:        "outputs/figures"
+  reports:        "outputs/reports"
+  models:         "outputs/models"
+  logs:           "logs"
+
+# ── Dataset metadata ─────────────────────────────────────────
+dataset:
+  n_samples: 148
+  n_probes: 54675
+  platform_chip: "hgu133plus2"
+  normalization_method: "GCRMA"   # already normalized in series matrix
+
+  # Column name mappings extracted from !Sample_characteristics
+  label_columns:
+    disease_status:  "endometriosis_status"   # Endometriosis / Non-Endometriosis
+    severity:        "severity"               # Minimal/Mild, Moderate/Severe, N/A
+    source_name:     "source_name"            # full source string
+    tissue_phase:    "tissue_phase"           # Proliferative, Early/Mid/Late Secretory
+    pelvic_pathology: "pelvic_pathology"      # Uterine Pelvic Pathology / No UPP
+
+  # Class definitions
+  classes:
+    endometriosis: "Endometriosis"
+    non_endometriosis: "Non-Endometriosis"
+
+  severity_levels:
+    - "Minimal/Mild"
+    - "Moderate/Severe"
+    - "Severity Not Available"
+
+# ── Preprocessing ─────────────────────────────────────────────
+preprocessing:
+  log2_transform: false          # data is already log2 normalized by GCRMA
+  zscore_normalize: true         # per-sample z-score for comparability
+  low_variance_percentile: 20    # remove bottom 20% by IQR variance
+  missing_value_threshold: 0.05  # drop probes with >5% missing
+  probe_aggregation: "max"       # max | mean — strategy to collapse probes → genes
+
+# ── Probe-to-gene mapping ─────────────────────────────────────
+probe_mapping:
+  use_local_annotation: true
+  annotation_file: "data/raw/hgu133plus2_annotation.csv"
+  bioc_package: "hgu133plus2.db"
+  # Columns expected in annotation CSV
+  probe_col: "probe_id"
+  gene_symbol_col: "gene_symbol"
+  entrez_col: "entrez_id"
+  description_col: "gene_description"
+
+# ── Feature filtering ─────────────────────────────────────────
+feature_selection:
+  n_top_variance: 5000     # keep top N most variable genes after low-var removal
+  n_top_biomarkers: 50     # final ranked biomarker list size for reports
+  methods:
+    - "t_test"
+    - "mann_whitney"
+    - "random_forest"
+    - "xgboost"
+    - "lasso"
+
+# ── Dimensionality reduction ──────────────────────────────────
+dimensionality_reduction:
+  pca:
+    n_components: 50
+    whiten: false
+  umap:
+    n_components: 2
+    n_neighbors: 15
+    min_dist: 0.1
+    metric: "euclidean"
+    random_state: 42
+
+# ── Biomarker ranking ─────────────────────────────────────────
+biomarker_ranking:
+  consensus_methods: ["t_test", "mann_whitney", "random_forest", "xgboost", "lasso"]
+  n_top_consensus: 50
+
+# ── XGBoost configuration ────────────────────────────────────
+xgboost:
+  n_estimators: 300
+  max_depth: 4
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  use_label_encoder: false
+  eval_metric: "logloss"
+  n_jobs: -1
+  random_state: 42
+  cv_folds: 5
+
+# ── Random Forest configuration ──────────────────────────────
+random_forest:
+  n_estimators: 500
+  max_depth: null
+  min_samples_leaf: 2
+  n_jobs: -1
+  random_state: 42
+
+# ── SHAP explainability ───────────────────────────────────────
+shap:
+  n_background_samples: 100     # TreeExplainer background dataset size
+  n_top_features: 30            # features to show in summary plots
+  plot_type: "dot"              # dot | bar | violin
+
+# ── Pathway enrichment ───────────────────────────────────────
+pathway_enrichment:
+  database: "KEGG"              # KEGG | GO | Reactome (via gseapy or requests)
+  organism: "hsa"               # Homo sapiens
+  p_value_cutoff: 0.05
+  fdr_method: "fdr_bh"          # Benjamini-Hochberg
+  min_gene_set_size: 10
+  max_gene_set_size: 500
+  n_top_pathways: 20
+
+# ── Severity analysis ─────────────────────────────────────────
+severity_analysis:
+  groups:
+    - "Minimal/Mild"
+    - "Moderate/Severe"
+  comparison: "vs_non_endometriosis"
+  statistical_test: "kruskal"   # kruskal | anova
+
+# ── Dashboard ─────────────────────────────────────────────────
+dashboard:
+  title: "EndoInsight"
+  subtitle: "Explainable Biomarker & Pathway Discovery for Endometriosis"
+  port: 8501
+  theme: "dark"
+  cache_ttl: 3600
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  level: "INFO"               # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  datefmt: "%Y-%m-%d %H:%M:%S"
+  log_file: "logs/endoinsight.log"
+  max_bytes: 10485760         # 10 MB
+  backup_count: 3

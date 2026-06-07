@@ -1,0 +1,4 @@
+2026-06-07 13:30:18 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 13:30:18 | DEBUG    | src.utils.config_loader | Config loaded from configs\config.yaml
+2026-06-07 13:32:22 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 13:32:22 | DEBUG    | src.utils.config_loader | Config loaded from configs\config.yaml

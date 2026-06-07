@@ -14,8 +14,8 @@ project:
 
 # ── Paths ─────────────────────────────────────────────────────
 paths:
-  raw_data:       "data/raw/GSE51981_series_matrix.txt"
-  processed_data: "data/processed"
+  raw_data:       "src/data/raw/GSE51981_series_matrix.txt"
+  processed_data: "src/data/processed"
   outputs:        "outputs"
   figures:        "outputs/figures"
   reports:        "outputs/reports"

@@ -2,3 +2,611 @@
 2026-06-07 13:30:18 | DEBUG    | src.utils.config_loader | Config loaded from configs\config.yaml
 2026-06-07 13:32:22 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
 2026-06-07 13:32:22 | DEBUG    | src.utils.config_loader | Config loaded from configs\config.yaml
+2026-06-07 13:56:29 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 13:56:29 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:56:29 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:56:30 | INFO     | src.utils.helpers | Saved parquet (3 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-2\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:56:30 | INFO     | src.utils.helpers | Loaded parquet (3 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-2\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:56:30 | INFO     | src.utils.helpers | Saved csv (2 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-2\test_save_and_load_csv0\test.csv
+2026-06-07 13:56:30 | INFO     | src.utils.helpers | Loaded csv (2 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-2\test_save_and_load_csv0\test.csv
+2026-06-07 13:56:30 | INFO     | src.utils.helpers | [TIMER] unit_test_block                           0.010 s
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/31 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.372 | std=3.172
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=1 | errors=0
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+============================================================
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.483 | std=3.164
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 duplicate sample column names in expression matrix.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=0 | errors=1
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 duplicate sample column names in expression matrix.
+============================================================
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 samples have inconsistent binary labels vs status column.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 samples have inconsistent binary labels vs status column.
+============================================================
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:56:30 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:56:32 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 13:56:32 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-2\test_fallback_when_no_annotati0\nonexistent.csv
+2026-06-07 13:56:32 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:56:32 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:56:34 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:56:34 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:56:34 | INFO     | src.data.probe_mapper | Probe mapping: 10 probes → 10 unique gene symbols
+2026-06-07 13:56:34 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-2\test_aggregate_to_genes_max0\nonexistent.csv
+2026-06-07 13:56:34 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:56:34 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:56:36 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:56:36 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:56:36 | INFO     | src.data.probe_mapper | Probe mapping: 500 probes → 500 unique gene symbols
+2026-06-07 13:56:36 | INFO     | src.data.probe_mapper | Aggregated 500 probes → 500 genes (strategy=max)
+2026-06-07 13:57:22 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 13:57:22 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:57:22 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:57:22 | INFO     | src.utils.helpers | Saved parquet (3 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-3\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:57:22 | INFO     | src.utils.helpers | Loaded parquet (3 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-3\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:57:22 | INFO     | src.utils.helpers | Saved csv (2 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-3\test_save_and_load_csv0\test.csv
+2026-06-07 13:57:22 | INFO     | src.utils.helpers | Loaded csv (2 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-3\test_save_and_load_csv0\test.csv
+2026-06-07 13:57:22 | INFO     | src.utils.helpers | [TIMER] unit_test_block                           0.010 s
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/31 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.372 | std=3.172
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=1 | errors=0
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+============================================================
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.483 | std=3.164
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 duplicate sample column names in expression matrix.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=0 | errors=1
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 duplicate sample column names in expression matrix.
+============================================================
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 samples have inconsistent binary labels vs status column.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 samples have inconsistent binary labels vs status column.
+============================================================
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:57:22 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:57:31 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 13:57:31 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-3\test_fallback_when_no_annotati0\nonexistent.csv
+2026-06-07 13:57:31 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:57:31 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:57:32 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:57:32 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:57:32 | INFO     | src.data.probe_mapper | Probe mapping: 10 probes → 10 unique gene symbols
+2026-06-07 13:57:32 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-3\test_aggregate_to_genes_max0\nonexistent.csv
+2026-06-07 13:57:32 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:57:32 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:57:33 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:57:33 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:57:33 | INFO     | src.data.probe_mapper | Probe mapping: 500 probes → 500 unique gene symbols
+2026-06-07 13:57:33 | INFO     | src.data.probe_mapper | Aggregated 500 probes → 500 genes (strategy=max)
+2026-06-07 13:58:00 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 13:58:00 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:58:00 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:58:00 | INFO     | src.utils.helpers | Saved parquet (3 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-4\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:58:00 | INFO     | src.utils.helpers | Loaded parquet (3 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-4\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:58:00 | INFO     | src.utils.helpers | Saved csv (2 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-4\test_save_and_load_csv0\test.csv
+2026-06-07 13:58:00 | INFO     | src.utils.helpers | Loaded csv (2 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-4\test_save_and_load_csv0\test.csv
+2026-06-07 13:58:00 | INFO     | src.utils.helpers | [TIMER] unit_test_block                           0.010 s
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/31 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.372 | std=3.172
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=1 | errors=0
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+============================================================
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.483 | std=3.164
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 duplicate sample column names in expression matrix.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=0 | errors=1
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 duplicate sample column names in expression matrix.
+============================================================
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 samples have inconsistent binary labels vs status column.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 samples have inconsistent binary labels vs status column.
+============================================================
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:58:00 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:58:03 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 13:58:03 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-4\test_fallback_when_no_annotati0\nonexistent.csv
+2026-06-07 13:58:03 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:58:03 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:58:04 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:58:04 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:58:05 | INFO     | src.data.probe_mapper | Probe mapping: 10 probes → 10 unique gene symbols
+2026-06-07 13:58:05 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-4\test_aggregate_to_genes_max0\nonexistent.csv
+2026-06-07 13:58:05 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:58:05 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:58:05 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:58:05 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:58:05 | INFO     | src.data.probe_mapper | Probe mapping: 500 probes → 500 unique gene symbols
+2026-06-07 13:58:05 | INFO     | src.data.probe_mapper | Aggregated 500 probes → 500 genes (strategy=max)
+2026-06-07 13:58:53 | INFO     | root | EndoInsight logging initialised | file=logs\endoinsight.log | console_level=INFO
+2026-06-07 13:58:53 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:58:53 | DEBUG    | src.utils.helpers | Global random seed set to 99
+2026-06-07 13:58:53 | INFO     | src.utils.helpers | Saved parquet (3 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-5\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:58:53 | INFO     | src.utils.helpers | Loaded parquet (3 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-5\test_save_and_load_parquet0\test.parquet
+2026-06-07 13:58:53 | INFO     | src.utils.helpers | Saved csv (2 rows × 2 cols) → C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-5\test_save_and_load_csv0\test.csv
+2026-06-07 13:58:53 | INFO     | src.utils.helpers | Loaded csv (2 rows × 2 cols) ← C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-5\test_save_and_load_csv0\test.csv
+2026-06-07 13:58:53 | INFO     | src.utils.helpers | [TIMER] unit_test_block                           0.010 s
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | WARNING  | src.data.dataset_validator | [VALIDATION WARNING] 1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/31 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.372 | std=3.172
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=1 | errors=0
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 1
+  Errors   : 0
+------------------------------------------------------------
+  ⚠  1 samples in expression matrix lack metadata: ['ORPHAN_SAMPLE']…
+============================================================
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.483 | std=3.164
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 duplicate sample column names in expression matrix.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=31 | warnings=0 | errors=1
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 duplicate sample column names in expression matrix.
+============================================================
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] 1 samples have inconsistent binary labels vs status column.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  1 samples have inconsistent binary labels vs status column.
+============================================================
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | ERROR    | src.data.dataset_validator | [VALIDATION ERROR] Metadata is missing required columns: ['label']
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=1
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation FAILED
+  Warnings : 0
+  Errors   : 1
+------------------------------------------------------------
+  ✗  Metadata is missing required columns: ['label']
+============================================================
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Starting dataset validation…
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample alignment: 30/30 shared.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Missing values: 0.0000% — acceptable.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Expression range: [3.000, 14.000] | mean=8.485 | std=3.164
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Probe IDs: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Sample columns: all unique.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Constant probes: 0 — within tolerance.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Metadata columns: all required columns present.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Endometriosis                       :   18 ( 60.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator |   Class Non-Endometriosis                   :   12 ( 40.0%)
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Label integrity: all 30 binary labels consistent.
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | Validation complete | probes=500 | samples=30 | warnings=0 | errors=0
+2026-06-07 13:58:53 | INFO     | src.data.dataset_validator | ============================================================
+Validation PASSED
+  Warnings : 0
+  Errors   : 0
+------------------------------------------------------------
+============================================================
+2026-06-07 13:58:56 | DEBUG    | src.utils.config_loader | Config loaded from C:\Users\Aditi Mundra\OneDrive\Desktop\EndoInsight\configs\config.yaml
+2026-06-07 13:58:56 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-5\test_fallback_when_no_annotati0\nonexistent.csv
+2026-06-07 13:58:56 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:58:56 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:58:57 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:58:57 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:58:57 | INFO     | src.data.probe_mapper | Probe mapping: 10 probes → 10 unique gene symbols
+2026-06-07 13:58:57 | INFO     | src.data.probe_mapper | ProbeMapper initialised | local_path=C:\Users\Aditi Mundra\AppData\Local\Temp\pytest-of-Aditi Mundra\pytest-5\test_aggregate_to_genes_max0\nonexistent.csv
+2026-06-07 13:58:57 | INFO     | src.data.probe_mapper | Fetching GPL570 annotation from NCBI GEO FTP…
+2026-06-07 13:58:57 | DEBUG    | urllib3.connectionpool | Starting new HTTPS connection (1): ftp.ncbi.nlm.nih.gov:443
+2026-06-07 13:58:58 | DEBUG    | urllib3.connectionpool | https://ftp.ncbi.nlm.nih.gov:443 "GET /geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz HTTP/1.1" 404 None
+2026-06-07 13:58:58 | WARNING  | src.data.probe_mapper | Could not fetch annotation from GEO (404 Client Error: Not Found for url: https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL570nnn/GPL570/soft/GPL570-tbl-1.txt.gz). Using probe IDs as gene names. Download hgu133plus2_annotation.csv manually for better results.
+2026-06-07 13:58:58 | INFO     | src.data.probe_mapper | Probe mapping: 500 probes → 500 unique gene symbols
+2026-06-07 13:58:58 | INFO     | src.data.probe_mapper | Aggregated 500 probes → 500 genes (strategy=max)
